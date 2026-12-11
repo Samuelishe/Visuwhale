@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" xmlns:g="using:Visuwhale.Gallery" x:DataType="g:SampleEditor" x:Class="Visuwhale.Gallery.IlluminatedSamples">
+  <Border Classes="sample"><StackPanel Spacing="8">
+    <TextBlock Text="IlluminatedButton" FontSize="16" FontWeight="SemiBold" />
+    <WrapPanel>
+      <StackPanel Classes="specimen"><s:IlluminatedButton Name="OffButton" AutomationProperties.Name="Unlit command" /><TextBlock Text="Off" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:IlluminatedButton Name="MainButton" IsLit="{Binding #LampSwitch.IsChecked}" HousingColor="{Binding LiveIlluminatedHousingColor}" AutomationProperties.Name="Illuminated command" /><TextBlock Text="{Binding #MainButton.IsLit, StringFormat='IsLit · {0}'}" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:IlluminatedButton Name="AmberButton" IsLit="True" LightColor="#ffc166" HousingColor="#a48c6d" AutomationProperties.Name="Amber command" /><TextBlock Text="Amber" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:IlluminatedButton Name="BlueButton" IsLit="True" LightColor="#80bde9" HousingColor="#69889d" AutomationProperties.Name="Blue command" /><TextBlock Text="Blue" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:IlluminatedButton Name="SmallButton" IsLit="True" AutomationProperties.Name="Small illuminated command" /><TextBlock Text="56 DIP" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:IlluminatedButton Name="LargeButton" IsLit="True" AutomationProperties.Name="Large illuminated command" /><TextBlock Text="128 DIP" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:IlluminatedButton Name="DisabledButton" IsLit="True" IsEnabled="False" AutomationProperties.Name="Unavailable illuminated command" /><TextBlock Text="Disabled" Classes="state" /></StackPanel>
+    </WrapPanel>
+    <WrapPanel>
+      <ToggleSwitch Name="LampSwitch" IsChecked="True" Content="IsLit" Margin="0,0,20,0" />
+      <CheckBox Name="WarmHousing" Content="Warm housing" />
+    </WrapPanel>
+    <TextBlock Name="ClickCount" Text="Click · 0" FontSize="12" />
+  </StackPanel></Border>
+</UserControl>

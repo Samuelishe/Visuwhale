@@ -26,3 +26,9 @@ RockerSwitch с активной выступающей половиной, не
 Исправлена модель RockerSwitch: постоянная ширина боковых скосов, тень утопленного края и видимый торец поднятого края зависят от непрерывного наклона; сохранена полярность false — поднят верх, true — поднят низ.
 
 Проверка: Нативные Off/pressed/On 150%, девять кадров press/release, 72 DIP Light/Dark и узкое окно 150% просмотрены; locked restore, tooling 13 routes, version, doc-check, Release build, 57/57 tests и package consumer PASS.
+
+## 2026-12-11 — SLICE-006
+
+Added IlluminatedButton and InstrumentNumericUpDown with bindable materials and independent lamp state; added real Gallery samples and nine-template package consumer. Compared Fader lighting across orientations and removed LevelMeter per-value NameProperty notifications.
+
+Проверка: Locked restore, tooling, version, doc-check, Release build, 63/63 tests, nine-template PackageConsumer and native Light/Dark 150% Gallery captures passed; owner visual review and external screen reader remain open.

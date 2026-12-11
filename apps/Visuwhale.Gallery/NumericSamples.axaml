@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" xmlns:g="using:Visuwhale.Gallery" x:DataType="g:SampleEditor" x:Class="Visuwhale.Gallery.NumericSamples">
+  <Border Classes="sample"><StackPanel Spacing="8">
+    <TextBlock Text="InstrumentNumericUpDown" FontSize="16" FontWeight="SemiBold" />
+    <WrapPanel>
+      <StackPanel Classes="specimen"><s:InstrumentNumericUpDown Name="MainNumeric" Minimum="-20" Maximum="100" Increment="0.25" Value="12.5" FormatString="F2" HousingColor="{Binding LiveNumericHousingColor}" KeyColor="{Binding LiveNumericKeyColor}" AutomationProperties.Name="Editable value" /><TextBlock Text="{Binding #MainNumeric.Value, StringFormat='Value · {0:F2}', TargetNullValue='Value · null'}" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:InstrumentNumericUpDown Name="IntegerNumeric" Minimum="0" Maximum="100" Increment="1" Value="42" FormatString="F0" AutomationProperties.Name="Integer value" /><TextBlock Text="Integer" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:InstrumentNumericUpDown Name="FractionNumeric" Minimum="-10" Maximum="10" Increment="0.05" Value="-1.25" FormatString="F2" AutomationProperties.Name="Fractional value" /><TextBlock Text="Fraction" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:InstrumentNumericUpDown Name="MaximumNumeric" Minimum="0" Maximum="10" Value="10" AutomationProperties.Name="Upper limit value" /><TextBlock Text="Maximum" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:InstrumentNumericUpDown Name="EmptyNumeric" Minimum="0" Maximum="10" Value="{x:Null}" PlaceholderText="—" AutomationProperties.Name="Empty value" /><TextBlock Text="Null" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:InstrumentNumericUpDown Name="BlueNumeric" Minimum="0" Maximum="10" Value="4" HousingColor="#718da2" KeyColor="#9bc5d8" AutomationProperties.Name="Blue value" /><TextBlock Text="Blue" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:InstrumentNumericUpDown Name="ReadOnlyNumeric" Minimum="0" Maximum="10" Value="5" IsReadOnly="True" AutomationProperties.Name="Read only value" /><TextBlock Text="Read only" Classes="state" /></StackPanel>
+      <StackPanel Classes="specimen"><s:InstrumentNumericUpDown Name="DisabledNumeric" Minimum="0" Maximum="10" Value="6" IsEnabled="False" AutomationProperties.Name="Unavailable value" /><TextBlock Text="Disabled" Classes="state" /></StackPanel>
+    </WrapPanel>
+    <CheckBox Name="WarmFinish" Content="Warm finish" />
+  </StackPanel></Border>
+</UserControl>

@@ -1,7 +1,7 @@
 # Visuwhale.Skeuo.Avalonia
 
 Development controls for Avalonia 12.2.1 and .NET 10: MechanicalButton, RotaryKnob, LensIndicator,
-LeverSwitch, RockerSwitch, FaderSlider and LevelMeter.
+LeverSwitch, RockerSwitch, FaderSlider, LevelMeter, IlluminatedButton and InstrumentNumericUpDown.
 Owner visual review is pending. Original content is licensed under 0BSD. Dependencies retain their own licenses. No network assets at runtime.
 
 Add the theme to your App.axaml resources alongside your chosen application theme:
@@ -32,6 +32,10 @@ Use `xmlns:s="using:Visuwhale.Skeuo.Avalonia"`:
                AutomationProperties.Name="Channel level" />
 <s:LevelMeter Minimum="0" Maximum="100" Value="{Binding SignalLevel}"
               AutomationProperties.Name="Signal level" />
+<s:IlluminatedButton IsLit="{Binding Armed}" LightColor="#60d9bf"
+                     AutomationProperties.Name="Armed lamp" />
+<s:InstrumentNumericUpDown Value="{Binding Trim, Mode=TwoWay}" Increment="0.25"
+                           FormatString="F2" AutomationProperties.Name="Trim value" />
 ```
 
 Button retains normal Button Content/Click/Command semantics. Knob supports circular left-drag,
@@ -64,4 +68,9 @@ LevelMeter is a passive segmented Text automation element. Value, Minimum and Ma
 and bounded; Value binds TwoWay. PeakValue is optional external data, visually clipped to the
 range, with no library timer or decay. HousingColor (nullable) and LowColor, MidColor, HighColor
 customize the material and three level zones. It does not accept pointer input.
+
+IlluminatedButton retains Button Click, Command and keyboard input. IsLit is independent of the
+pressed state; LightColor and nullable HousingColor change its illuminated glass and casting per
+instance. InstrumentNumericUpDown retains Avalonia's editable decimal? Value, parser, bounds,
+spinner, read-only mode and automation. Nullable HousingColor and KeyColor customize its finish.
 

@@ -49,17 +49,33 @@ public partial class MainWindow : Window
             new("Rocker / Small press", RockersCard.SmallPressed, 72, 1.32, maximum: 160, category: "Rockers"),
             new("Rocker / Small on", RockersCard.SmallOn, 72, 1.32, maximum: 160, category: "Rockers"),
             new("Rocker / Disabled", RockersCard.Disabled, 112, 1.32, maximum: 160, category: "Rockers"),
-            new("Fader / Vertical", MainFader, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders"),
-            new("Fader / Horizontal", HorizontalFader, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, category: "Faders"),
-            new("Fader / Blue V", BlueFader, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders"),
-            new("Fader / Copper H", CopperFader, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, category: "Faders"),
-            new("Fader / Disabled", DisabledFader, 220, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders"),
+            new("Fader / Vertical", FadersCard.Main, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders"),
+            new("Fader / Horizontal", FadersCard.Horizontal, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, category: "Faders"),
+            new("Fader / Blue V", FadersCard.BlueVertical, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders"),
+            new("Fader / Blue H", FadersCard.BlueHorizontal, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, category: "Faders"),
+            new("Fader / Copper H", FadersCard.Copper, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, category: "Faders"),
+            new("Fader / Disabled", FadersCard.Disabled, 220, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders"),
             new("Meter / Manual", MetersCard.Manual, 270, .28, minimum: 140, maximum: 380, category: "Meters"),
             new("Meter / Live", MetersCard.Live, 270, .28, minimum: 140, maximum: 380, category: "Meters"),
             new("Meter / Blue", MetersCard.Blue, 270, .28, minimum: 140, maximum: 380, category: "Meters"),
             new("Meter / Warm", MetersCard.Warm, 270, .28, minimum: 140, maximum: 380, category: "Meters"),
             new("Meter / Small", MetersCard.Small, 140, .39, minimum: 140, maximum: 380, category: "Meters"),
-            new("Meter / Disabled", MetersCard.Disabled, 270, .28, minimum: 140, maximum: 380, category: "Meters")
+            new("Meter / Disabled", MetersCard.Disabled, 270, .28, minimum: 140, maximum: 380, category: "Meters"),
+            new("Illuminated / Off", IlluminatedCard.Off, 96, category: "Illuminated"),
+            new("Illuminated / Live", IlluminatedCard.Main, 96, category: "Illuminated"),
+            new("Illuminated / Amber", IlluminatedCard.Amber, 96, category: "Illuminated"),
+            new("Illuminated / Blue", IlluminatedCard.Blue, 96, category: "Illuminated"),
+            new("Illuminated / Small", IlluminatedCard.Small, 56, minimum: 48, category: "Illuminated"),
+            new("Illuminated / Large", IlluminatedCard.Large, 128, category: "Illuminated"),
+            new("Illuminated / Disabled", IlluminatedCard.Disabled, 96, category: "Illuminated"),
+            new("Numeric / Editable", NumericCard.Main, 220, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric"),
+            new("Numeric / Integer", NumericCard.Integer, 200, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric"),
+            new("Numeric / Fraction", NumericCard.Fraction, 200, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric"),
+            new("Numeric / Maximum", NumericCard.Maximum, 170, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric"),
+            new("Numeric / Null", NumericCard.Empty, 170, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric"),
+            new("Numeric / Blue", NumericCard.Blue, 200, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric"),
+            new("Numeric / Read only", NumericCard.ReadOnly, 180, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric"),
+            new("Numeric / Disabled", NumericCard.Disabled, 180, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric")
         ]);
         DataContext = Editor;
         WarmButtonFinish.IsCheckedChanged += (_, _) =>
@@ -78,11 +94,21 @@ public partial class MainWindow : Window
             Editor.LiveRockerHousingColor = warm ? Color.Parse("#806b58") : null;
             Editor.LiveRockerKeyColor = warm ? Color.Parse("#d1a47b") : null;
         };
-        WarmFaderFinish.IsCheckedChanged += (_, _) =>
+        FadersCard.WarmFinish.IsCheckedChanged += (_, _) =>
         {
-            var warm = WarmFaderFinish.IsChecked == true;
+            var warm = FadersCard.WarmFinish.IsChecked == true;
             Editor.LiveFaderHousingColor = warm ? Color.Parse("#907960") : null;
             Editor.LiveFaderCapColor = warm ? Color.Parse("#d1a47b") : null;
+        };
+        var illuminatedClicks = 0;
+        IlluminatedCard.Main.Click += (_, _) => IlluminatedCard.Count.Text = $"Click · {++illuminatedClicks}";
+        IlluminatedCard.Warm.IsCheckedChanged += (_, _) =>
+            Editor.LiveIlluminatedHousingColor = IlluminatedCard.Warm.IsChecked == true ? Color.Parse("#a48c6d") : null;
+        NumericCard.Warm.IsCheckedChanged += (_, _) =>
+        {
+            var warm = NumericCard.Warm.IsChecked == true;
+            Editor.LiveNumericHousingColor = warm ? Color.Parse("#9d866c") : null;
+            Editor.LiveNumericKeyColor = warm ? Color.Parse("#d2b28b") : null;
         };
         _meterTimer.Tick += (_, _) =>
         {
@@ -104,6 +130,8 @@ public partial class MainWindow : Window
             RockersCard.IsVisible = Navigation.SelectedIndex is 0 or 5;
             FadersCard.IsVisible = Navigation.SelectedIndex is 0 or 6;
             MetersCard.IsVisible = Navigation.SelectedIndex is 0 or 7;
+            IlluminatedCard.IsVisible = Navigation.SelectedIndex is 0 or 8;
+            NumericCard.IsVisible = Navigation.SelectedIndex is 0 or 9;
             UpdateMeterTimer();
             if (Navigation.SelectedIndex > 0)
                 Editor.Selected = Editor.Samples.First(s => s.Category == (Navigation.SelectedItem as ListBoxItem)?.Content?.ToString());

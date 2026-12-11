@@ -1,0 +1,60 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" xmlns:d="using:Visuwhale.Skeuo.Avalonia.Drawing" xmlns:converters="using:Avalonia.Data.Converters">
+  <ControlTheme x:Key="{x:Type s:IlluminatedButton}" TargetType="s:IlluminatedButton">
+    <Setter Property="Width" Value="96" /><Setter Property="Height" Value="96" />
+    <Setter Property="MinWidth" Value="48" /><Setter Property="MinHeight" Value="48" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Foreground" Value="{DynamicResource SkeuoInk}" />
+    <Setter Property="Template"><ControlTemplate><Grid Background="Transparent">
+      <d:IlluminatedSurface Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" />
+      <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+    </Grid></ControlTemplate></Setter>
+    <Style Selector="^:focus-visible /template/ d|IlluminatedSurface"><Setter Property="ShowKeyboardFocus" Value="True" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="InstrumentNumericTextBox" TargetType="TextBox">
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template"><ControlTemplate>
+      <Border Name="PART_BorderElement" BorderBrush="Transparent" BorderThickness="1" Padding="8,0" Background="Transparent">
+        <ScrollViewer Name="PART_ScrollViewer" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+          <Panel>
+            <TextBlock Name="PART_Placeholder" Text="{TemplateBinding PlaceholderText}" Foreground="{TemplateBinding PlaceholderForeground}" IsVisible="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static converters:StringConverters.IsNullOrEmpty}}" VerticalAlignment="Center" />
+            <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" CaretBrush="{TemplateBinding CaretBrush}" SelectionBrush="{TemplateBinding SelectionBrush}" TextAlignment="{TemplateBinding TextAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </Panel>
+        </ScrollViewer>
+      </Border>
+    </ControlTemplate></Setter>
+    <Style Selector="^:focus-visible /template/ Border#PART_BorderElement"><Setter Property="BorderBrush" Value="Black" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="InstrumentNumericSpinKey" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False" /><Setter Property="IsTabStop" Value="False" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template"><ControlTemplate><Grid Background="Transparent"><d:NumericSpinSurface Owner="{Binding $parent[s:InstrumentNumericUpDown]}" IsHitTestVisible="False" /></Grid></ControlTemplate></Setter>
+    <Style Selector="^:pressed /template/ d|NumericSpinSurface"><Setter Property="IsEngaged" Value="True" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="InstrumentNumericSpinner" TargetType="ButtonSpinner">
+    <Setter Property="Focusable" Value="False" /><Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template"><ControlTemplate><DockPanel>
+      <StackPanel Name="PART_SpinnerPanel" DockPanel.Dock="Right" Width="42" Orientation="Vertical" IsVisible="{TemplateBinding ShowButtonSpinner}">
+        <RepeatButton Name="PART_IncreaseButton" Height="20" Theme="{StaticResource InstrumentNumericSpinKey}"><RepeatButton.Template><ControlTemplate><Grid Background="Transparent"><d:NumericSpinSurface Owner="{Binding $parent[s:InstrumentNumericUpDown]}" IsIncrease="True" IsHitTestVisible="False" /></Grid></ControlTemplate></RepeatButton.Template></RepeatButton>
+        <RepeatButton Name="PART_DecreaseButton" Height="20" Theme="{StaticResource InstrumentNumericSpinKey}" />
+      </StackPanel>
+      <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+    </DockPanel></ControlTemplate></Setter>
+    <Style Selector="^:left /template/ StackPanel#PART_SpinnerPanel"><Setter Property="DockPanel.Dock" Value="Left" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type s:InstrumentNumericUpDown}" TargetType="s:InstrumentNumericUpDown">
+    <Setter Property="Width" Value="220" /><Setter Property="Height" Value="58" />
+    <Setter Property="MinWidth" Value="130" /><Setter Property="MinHeight" Value="48" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Foreground" Value="{DynamicResource SkeuoInk}" />
+    <Setter Property="Template"><ControlTemplate><Grid>
+      <d:NumericHousingSurface Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" />
+      <ButtonSpinner Name="PART_Spinner" Margin="8" Theme="{StaticResource InstrumentNumericSpinner}" IsTabStop="False" AllowSpin="{TemplateBinding AllowSpin}" ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}" ButtonSpinnerLocation="{TemplateBinding ButtonSpinnerLocation}">
+        <TextBox Name="PART_TextBox" Theme="{StaticResource InstrumentNumericTextBox}" Text="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}" CaretBrush="{TemplateBinding Foreground}" PlaceholderText="{TemplateBinding PlaceholderText}" PlaceholderForeground="{TemplateBinding PlaceholderForeground}" IsReadOnly="{TemplateBinding IsReadOnly}" TextAlignment="{TemplateBinding TextAlignment}" VerticalContentAlignment="Center" HorizontalContentAlignment="Stretch" FontSize="18" Padding="0" MinWidth="0" AcceptsReturn="False" TextWrapping="NoWrap" />
+      </ButtonSpinner>
+    </Grid></ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

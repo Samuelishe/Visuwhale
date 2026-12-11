@@ -1,6 +1,6 @@
 {"schemaVersion":1,"startup":["AGENTS.md","docs/project-state.md"],"owners":[
 {"id":"architecture","path":"docs/architecture.md"},{"id":"contracts","path":"docs/controls.md"},
 {"id":"coding","path":"docs/coding.md"},{"id":"mechanical","path":"docs/mechanical-controls.md"},{"id":"design","path":"docs/design/README.md"},
-{"id":"skeuo","path":"docs/design/skeuo.md"},{"id":"gallery","path":"docs/design/gallery.md"},{"id":"versions","path":"docs/versioning.md"},
+{"id":"skeuo","path":"docs/design/skeuo.md"},{"id":"skeuo-inputs","path":"docs/design/skeuo-inputs.md"},{"id":"instrument-inputs","path":"docs/instrument-inputs.md"},{"id":"gallery","path":"docs/design/gallery.md"},{"id":"versions","path":"docs/versioning.md"},
 {"id":"environment","path":"docs/environment.md"},{"id":"governance","path":"docs/governance.md"},
 {"id":"verification","path":"docs/verification.md"},{"id":"research","path":"docs/rag-research.md"}]}

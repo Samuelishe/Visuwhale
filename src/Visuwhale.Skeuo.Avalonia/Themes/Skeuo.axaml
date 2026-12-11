@@ -1,5 +1,5 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" xmlns:d="using:Visuwhale.Skeuo.Avalonia.Drawing">
-  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="avares://Visuwhale.Skeuo.Avalonia/Assets/Materials.axaml" /><ResourceInclude Source="avares://Visuwhale.Skeuo.Avalonia/Themes/Mechanical.axaml" /></ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="avares://Visuwhale.Skeuo.Avalonia/Assets/Materials.axaml" /><ResourceInclude Source="avares://Visuwhale.Skeuo.Avalonia/Themes/Mechanical.axaml" /><ResourceInclude Source="avares://Visuwhale.Skeuo.Avalonia/Themes/InstrumentInputs.axaml" /></ResourceDictionary.MergedDictionaries>
   <ControlTheme x:Key="{x:Type s:MechanicalButton}" TargetType="s:MechanicalButton">
     <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Width" Value="100" /><Setter Property="Height" Value="84" /><Setter Property="Foreground" Value="{DynamicResource SkeuoInk}" />

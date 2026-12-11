@@ -1,62 +1,69 @@
-# Текущая проверка — checkpoint 0005
+# Текущая проверка — checkpoint 0006
 
-Роль: evidence текущего непубликованного состояния. Предыдущий отчёт сохранён в
-[архиве 0004](archive/verification-0004-postci.md); более ранняя история — там же.
-Владелец сообщил, что предыдущий hosted CI прошёл. Для текущего HEAD push не выполнялся;
-результаты ниже относятся только к локальной машине Windows.
+Роль: evidence текущего непубликованного состояния. История 0005 сохранена в
+[архиве](archive/verification-0005-postci.md); более ранняя — в его ссылках.
 
-## Реализация и поведение
+## Исходная точка
 
-RockerSwitch наследует ToggleButton: TwoWay IsChecked, Space, Click/Command и toggle automation
-проверены. Pointer принимает только выступающую половину: у false верх, у true низ. Нажатие
-утопленной половины и отпускание на ней не переключают; capture loss и disable не дают лишний
-Click. Визуальная координата наклона непрерывно проходит от одного фиксатора через почти
-горизонтальное нажатие к другому. Нативные кадры press/release показали промежуточные положения.
-После замечания владельца убраны диагональное освещение плоскостей, яркая нижняя линия,
-двойная обводка шва и выступавшие точки оси. Ширина боковых скосов теперь постоянна у оси.
-У выступающего края показана боковая грань, у утопленного — узкая контактная тень; их
-интенсивность следует за одной координатой наклона. Сохранена полярность: у false поднят верх,
-у true — низ. Стык из присланного фрагмента повторно проверен в увеличенной нативной Gallery.
-Off/Press/On в 112 и 72 DIP показаны рядом.
+Владелец сообщил, что hosted CI коммита `f0610fd` прошёл: Release build, 57/57 тестов,
+PackageConsumer с семью шаблонами. Это результат предыдущего коммита. Новый срез локален;
+commit, push и публикация не выполнялись.
 
-LevelMeter — пассивный показ конечного ограниченного Value с внешним PeakValue, без таймера
-в библиотеке и без Invoke/RangeValue automation. Gallery timer запускается только при видимой
-секции и включённом Live, останавливается при скрытии/закрытии. Два нативных кадра живого
-сигнала различаются по значению и свечению.
+## Поведение и визуальная проверка
 
-FaderSlider сохранил Slider/Track/Thumb, обе ориентации и ввод. Nullable HousingColor/CapColor
-дают индивидуальные отделки; исходная палитра остаётся при null. Материалы и тени обеих
-ориентаций просмотрены в Light/Dark. LensIndicator не менялся.
+IlluminatedButton наследует Button. IsLit отдельно привязывается и не меняется от Click/press;
+Click/Command, Space, Invoke automation и disabled проверены. Подвижный колпачок, неподвижное
+гнездо, контактная тень и материалы корпуса/света просмотрены в Light/Dark, обычном и крупном
+размере. При press лицо уходит на 5/96 размера вниз, боковая грань сокращается. Цвета
+экземпляров изолированы и обновляются привязкой. Нативное pointer нажатие и затем Space
+увеличили Click count с 0 до 2 без изменения IsLit.
+
+InstrumentNumericUpDown наследует NumericUpDown 12.2.1 с PART_TextBox/PART_Spinner и
+штатным ButtonSpinner. ru-RU `12,50` и `1,50` разбираются; пустое поле даёт null; неверный
+промежуточный текст сохраняет прежнее Value, при потере фокуса восстанавливается форматированное
+значение. Нативно `12,50abc` оставило Value `12,50`, blur вернул `12,50`, spinner дал `12,75`.
+Тестом проверены TwoWay nullable Value, spin из null/на Maximum, read-only, editable части,
+RangeValue automation. Поле, каретка, кнопки и корпус просмотрены в Light/Dark, 150% и узком окне.
+Null sample выглядит пустым полем; обязательного placeholder контракт не обещает.
+
+FaderSlider: в нативной Gallery сопоставлены вертикальный и горизонтальный с поперечником
+92 DIP и одинаковой синей отделкой. Свет фасок, борозды, насечек и колпачка остаётся сверху
+слева сцены; пересвета после поворота не обнаружено. Slider/Track/Thumb и значения не изменялись.
+LevelMeter: ручной и живой образцы показаны; два кадра живого сигнала различаются. Библиотека
+не запускает таймер. Убрано ручное NameProperty notification на каждом Value; peer возвращает
+текущее значение по запросу и остаётся пассивным Text без Invoke/RangeValue. Через системный
+UIAutomationClient подписка на `NameProperty` живого `LiveMeter` дала **0 событий за 2 с**,
+при этом запрошенное Name изменилось с `76,28` до `35,42`. Лавины событий нет; речь Narrator
+отдельно не записывалась, поэтому фактические устные объявления не подтверждены.
+
+LensIndicator и рисунок сегментов LevelMeter не менялись. Headless, PrintWindow captures и
+визуальная приёмка владельца — разные проверки; последняя остаётся открытой. Другие ОС и
+системный DPI не проверялись.
 
 ## Локальные команды — 2026-12-11
 
 | Команда | Результат |
 | --- | --- |
 | `dotnet restore Visuwhale.slnx --locked-mode` | PASS |
-| `pwsh ./eng/test-tooling.ps1` | PASS: 13 route cases; Skeuo materials 29 899 / 30 000 |
-| `pwsh ./eng/doc-check.ps1` | PASS: 80 локальных ссылок, owners и бюджеты |
-| `pwsh ./eng/test-version.ps1` | PASS: 0.0.0-dev.5 / 0.0.0.0005-dev |
+| `pwsh ./eng/test-tooling.ps1` | PASS: 16 route cases; skeuo-materials 29 776 / 30 000 |
+| `pwsh ./eng/test-version.ps1` | PASS: 0.0.0-dev.6 / 0.0.0.0006-dev |
+| `pwsh ./eng/doc-check.ps1` | PASS: 87 локальных ссылок, owners и бюджеты |
 | `dotnet build Visuwhale.slnx -c Release --no-restore` | PASS, 0 warnings/errors |
-| `dotnet test tests/Visuwhale.Skeuo.Avalonia.Tests -c Release --no-build` | PASS 57/57, без baseline flag |
-| `pwsh ./scripts/test-package.ps1` | PASS: isolated PackageReference consumer, семь templates, Skia frame |
+| `dotnet test tests/Visuwhale.Skeuo.Avalonia.Tests -c Release --no-build` | PASS 63/63, без baseline flag |
+| `pwsh ./scripts/test-package.ps1` | PASS: PackageReference consumer, 9 templates, numeric parts, Skia frame |
 
-Новые headless baselines `next-light`, `next-dark`, `next-dark-small` обновлены только после
-просмотра фактических PNG с `VISUWHALE_UPDATE_BASELINES=1`; затем тесты повторены без флага.
-Nupkg description и package script перечисляют все семь контролов.
+Новые `inputs-light`, `inputs-dark`, `inputs-small` PNG просмотрены из `artifacts/screenshots/slice-006/`
+перед явной командой с `VISUWHALE_UPDATE_BASELINES=1`. После неё весь набор тестов повторён
+без флага. Nupkg description и README перечисляют девять контролов.
 
-## Нативные кадры и пределы
+## Нативные кадры
 
-Нативная Gallery: `artifacts/screenshots/slice-005/native-Rockers-light-zoom.png` (увеличенный
-стык, Off/On), `native-Rockers-pressed-zoom.png`, `native-Rockers-on-zoom.png`,
-`native-Rockers-small-pressed-light.png`, `native-Rockers-small-on-light.png`,
-`native-Rockers-dark.png`, `native-Rockers-small-pressed-dark.png`,
-`native-Rockers-small-on-dark.png`; кадры полного хода `native-Rockers-frame-0..8.png` и
-`native-Rockers-release-0..8.png`. Для узкого окна при 150% есть
-`native-Rockers-dark-narrow-zoom.png` и `native-Meters-light-narrow-zoom.png`.
-Fader/Meter: `native-Faders-light.png`, `native-Faders-dark.png`, `native-Meters-light.png`,
-`native-Meters-dark.png`, `native-Meters-live-a.png`, `native-Meters-live-b.png`.
-Все пути выше находятся под `artifacts/screenshots/slice-005/` и игнорируются Git.
-
-Headless PNG, PrintWindow captures и пользовательская визуальная приёмка — разные проверки.
-Визуальная приёмка владельца остаётся открытой. Системный DPI Windows, внешний screen reader
-и другие ОС здесь не проверялись. Commit/push/package publication не выполнялись.
+Корень: `artifacts/screenshots/slice-006/` (ignored output). Кнопка:
+`native-Illuminated-light-zoom.png`, `native-Illuminated-light-zoom-pressed.png`,
+`native-Illuminated-light-zoom-released.png`, `native-Illuminated-dark-zoom-narrow.png`,
+`native-Illuminated-keyboard.png`.
+Число: `native-Numeric-light-invalid-edited.png`, `native-Numeric-light-invalid-blurred.png`,
+`native-Numeric-light-invalid-spun.png`, `native-Numeric-dark-zoom-narrow.png`.
+Fader: `native-Faders-light.png`, `native-Faders-dark-zoom.png`.
+Meter: `native-Meters-dark-zoom-narrow.png`, `native-Meters-live-a.png`,
+`native-Meters-live-b.png`. Все перечисленные кадры сняты с версии 0006.

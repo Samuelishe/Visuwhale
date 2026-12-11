@@ -1,5 +1,4 @@
 using Avalonia;
-using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
@@ -55,8 +54,6 @@ public class LevelMeter : TemplatedControl
             var bounded = Math.Clamp(Value, Minimum, Maximum);
             if (Value != bounded)
                 SetCurrentValue(ValueProperty, bounded);
-            ControlAutomationPeer.FromElement(this)?.RaisePropertyChangedEvent(
-                AutomationElementIdentifiers.NameProperty, null, $"{AutomationProperties.GetName(this)} — {Value:G4} / {Maximum:G4}");
         }
     }
 

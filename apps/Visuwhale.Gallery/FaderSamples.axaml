@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" xmlns:g="using:Visuwhale.Gallery" x:DataType="g:SampleEditor" x:Class="Visuwhale.Gallery.FaderSamples">
+  <Border Classes="sample">
+    <StackPanel Spacing="8"><TextBlock Text="FaderSlider" FontSize="16" FontWeight="SemiBold" />
+      <WrapPanel>
+        <StackPanel Classes="specimen"><s:FaderSlider Name="MainFader" Minimum="0" Maximum="100" Value="42" SmallChange="1" LargeChange="10" HousingColor="{Binding LiveFaderHousingColor}" CapColor="{Binding LiveFaderCapColor}" AutomationProperties.Name="Channel level" /><TextBlock Text="{Binding #MainFader.Value, StringFormat='Value · {0:F0}'}" Classes="state" /></StackPanel>
+        <StackPanel Classes="specimen"><s:FaderSlider Name="HorizontalFader" Orientation="Horizontal" Minimum="0" Maximum="100" Value="65" AutomationProperties.Name="Horizontal channel level" /><TextBlock Text="{Binding #HorizontalFader.Value, StringFormat='Horizontal · {0:F0}'}" Classes="state" /></StackPanel>
+        <StackPanel Classes="specimen"><s:FaderSlider Name="BlueFader" Minimum="0" Maximum="100" Value="55" HousingColor="#718ba3" CapColor="#9bc5d8" AutomationProperties.Name="Blue vertical channel" /><TextBlock Text="Blue · V" Classes="state" /></StackPanel>
+        <StackPanel Classes="specimen"><s:FaderSlider Name="BlueHorizontalFader" Orientation="Horizontal" Minimum="0" Maximum="100" Value="55" HousingColor="#718ba3" CapColor="#9bc5d8" AutomationProperties.Name="Blue horizontal channel" /><TextBlock Text="Blue · H" Classes="state" /></StackPanel>
+        <StackPanel Classes="specimen"><s:FaderSlider Name="CopperFader" Orientation="Horizontal" Minimum="0" Maximum="100" Value="40" HousingColor="#907960" CapColor="#d1a47b" AutomationProperties.Name="Copper horizontal channel" /><TextBlock Text="Copper · H" Classes="state" /></StackPanel>
+        <StackPanel Classes="specimen"><s:FaderSlider Name="DisabledFader" Minimum="0" Maximum="100" Value="25" IsEnabled="False" AutomationProperties.Name="Unavailable channel" /><TextBlock Text="{Binding #DisabledFader.Value, StringFormat='Disabled · {0:F0}'}" Classes="state" /></StackPanel>
+      </WrapPanel>
+      <CheckBox Name="WarmFaderFinish" Content="Warm finish" />
+      <Slider Width="240" HorizontalAlignment="Left" Minimum="0" Maximum="100" Value="{Binding #MainFader.Value, Mode=TwoWay}" AutomationProperties.Name="Channel level editor" />
+    </StackPanel>
+  </Border>
+</UserControl>

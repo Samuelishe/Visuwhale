@@ -27,3 +27,5 @@ Minimum понижается Minimum. Равный диапазон допуст
 `HousingColor: Color?` (null — исходный материал) и `LowColor`/`MidColor`/`HighColor: Color`
 задают корпус и три зоны сегментов. Automation — Text с именем и фактическим значением,
 без Invoke/RangeValueProvider: это показание, не пользовательское действие.
+Текущее показание доступно при запросе имени peer; каждое изменение Value не посылает
+NameProperty notification, чтобы живой сигнал не вызывал поток объявлений.

@@ -13,8 +13,9 @@ It scales through independent area/pack owners, bounded current docs and opt-in 
 | Knob circular drag, step, wheel, accessibility? | [Contracts](docs/controls.md), [implementation](src/Visuwhale.Skeuo.Avalonia/Controls.cs) |
 | Lever states, linear fader, Track/Thumb and both orientations? | [Mechanical contracts](docs/mechanical-controls.md), LeverSwitch.cs, FaderSlider.cs |
 | Rocker switch gesture and passive meter range/automation? | [Rocker and meter contracts](docs/rocker-meter-controls.md), RockerSwitch.cs, LevelMeter.cs |
+| Illuminated button light state and instrument numeric editing? | [Instrument input contracts](docs/instrument-inputs.md), [material design](docs/design/skeuo-inputs.md) |
 | Repository visibility and license? | Public [Samuelishe/Visuwhale](https://github.com/Samuelishe/Visuwhale), [0BSD](LICENSE); dependencies/references keep their licenses |
-| Where are the three templates? | [Skeuo theme](src/Visuwhale.Skeuo.Avalonia/Themes/Skeuo.axaml) |
+| Where are Skeuo templates? | [Skeuo theme](src/Visuwhale.Skeuo.Avalonia/Themes/Skeuo.axaml) |
 | Materials and original drawing source? | [Drawing](src/Visuwhale.Skeuo.Avalonia/Drawing/InstrumentSurface.cs), [provenance](design/skeuo/provenance.md) |
 | What was actually tested? | [Current verification](docs/verification.md), [earlier evidence](docs/archive/verification-0004.md), tests/ |
 | Package independence / local restore? | [Package script](scripts/test-package.ps1), samples/PackageConsumer/ |
