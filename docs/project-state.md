@@ -7,6 +7,8 @@
 - По замечанию владельца knob переведён на circular drag; seam/capture/read-only проверяются.
 - Блик/свечение линзы сохранены; в 0003 удалён только нижний декоративный штрих по просьбе владельца.
 - RAG: selective routes, budgets, coding/design owners, log rotation и tools/evals реализованы.
+- Исправлен route `skeuo-materials` после отказа Actions 48760113891; локальный tooling проходит.
+- Button/Knob получили индивидуальный MaterialColor; hover обводка Button удалена.
 - Последние исполненные команды и ограничения: [verification](verification.md).
 - Срез 0004: Lever ToggleButton/neutral, Fader Slider/Track/Thumb в обеих ориентациях; финальные результаты — [срез](slice-004.md).
 - Gallery: функциональный текст без слоганов, отдельный размер каждого образца, общий View scale.
@@ -14,6 +16,6 @@
 - Клик/drag без focus outline; Tab/directional focus — тонкий чёрный контур, оранжевый удалён.
 - Свежие native captures и оставшиеся visual limits: [review 0002](visual-review-002.md).
 - Визуальная приёмка владельца, системный DPI и внешняя screen-reader сессия остаются открытыми.
-- Samuelishe/Visuwhale намеренно публичный. Исходное дерево этого среза чистое, HEAD 3399ef4.
+- Samuelishe/Visuwhale намеренно публичный. Перед текущими правками дерево было чистым, HEAD 56a53f2.
 - Original content — 0BSD по решению владельца; зависимости/чужие референсы сохраняют свои лицензии.
 - Commit/push/NuGet publication и настройки GitHub этим агентом не изменяются; hosted CI — в Actions.

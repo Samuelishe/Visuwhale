@@ -12,6 +12,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
@@ -32,6 +33,39 @@ public class TestApp : Application
 }
 public class BehaviorTests
 {
+    [AvaloniaFact]
+    public void Bound_button_and_knob_materials_change_rendered_pixels_independently()
+    {
+        var model = new MaterialModel();
+        var button = new MechanicalButton { DataContext = model };
+        var knob = new RotaryKnob { DataContext = model };
+        button.Bind(MechanicalButton.MaterialColorProperty, new Binding(nameof(MaterialModel.Button)));
+        knob.Bind(RotaryKnob.MaterialColorProperty, new Binding(nameof(MaterialModel.Knob)));
+        var w = Show(new StackPanel { Orientation = global::Avalonia.Layout.Orientation.Horizontal, Children = { button, knob } });
+        try
+        {
+            byte[] Frame()
+            {
+                Dispatcher.UIThread.RunJobs();
+                AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                using var bitmap = w.CaptureRenderedFrame()!;
+                using var stream = new MemoryStream();
+                bitmap.Save(stream, PngBitmapEncoderOptions.Default);
+                return stream.ToArray();
+            }
+            var original = Frame();
+            model.Button = Color.Parse("#c38e69");
+            var buttonChanged = Frame();
+            model.Knob = Color.Parse("#789bb8");
+            var knobChanged = Frame();
+            Assert.NotEqual(original, buttonChanged);
+            Assert.NotEqual(buttonChanged, knobChanged);
+            Assert.Equal(model.Button, button.MaterialColor);
+            Assert.Equal(model.Knob, knob.MaterialColor);
+        }
+        finally { w.Close(); }
+    }
+
     [AvaloniaFact]
     public void Button_pointer_cancel_and_capture_loss_restore_unpressed_state_without_command()
     {
@@ -285,6 +319,14 @@ public class BehaviorTests
     {
         public int Count; public bool CanExecute(object? p) => true; public void Execute(object? p) => Count++;
         public event EventHandler? CanExecuteChanged { add { } remove { } }
+    }
+    private sealed class MaterialModel : INotifyPropertyChanged
+    {
+        private Color? _button;
+        private Color? _knob;
+        public Color? Button { get => _button; set { _button = value; PropertyChanged?.Invoke(this, new(nameof(Button))); } }
+        public Color? Knob { get => _knob; set { _knob = value; PropertyChanged?.Invoke(this, new(nameof(Knob))); } }
+        public event PropertyChangedEventHandler? PropertyChanged;
     }
     private sealed class Level : INotifyPropertyChanged
     {

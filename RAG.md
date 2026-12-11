@@ -15,7 +15,7 @@ It scales through independent area/pack owners, bounded current docs and opt-in 
 | Repository visibility and license? | Public [Samuelishe/Visuwhale](https://github.com/Samuelishe/Visuwhale), [0BSD](LICENSE); dependencies/references keep their licenses |
 | Where are the three templates? | [Skeuo theme](src/Visuwhale.Skeuo.Avalonia/Themes/Skeuo.axaml) |
 | Materials and original drawing source? | [Drawing](src/Visuwhale.Skeuo.Avalonia/Drawing/InstrumentSurface.cs), [provenance](design/skeuo/provenance.md) |
-| What was actually tested? | [Verification](docs/verification.md), tests/ |
+| What was actually tested? | [Current verification](docs/verification.md), [earlier evidence](docs/archive/verification-0004.md), tests/ |
 | Package independence / local restore? | [Package script](scripts/test-package.ps1), samples/PackageConsumer/ |
 | Versions / environment / Git hygiene? | global.json, Directory.Packages.props, NuGet.Config, .gitignore, [Environment](docs/environment.md) |
 | Why this documentation structure? | [Research notes](docs/research.md) |

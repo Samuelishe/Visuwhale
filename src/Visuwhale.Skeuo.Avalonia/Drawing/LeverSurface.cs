@@ -46,14 +46,14 @@ public sealed class LeverSurface : ObservedSurface
 
             // A single depth coordinate drives the ball, projected stem, shadow and grip.
             var gripY = 76 - p * 42;
-            var gripWidth = 44 + proximity * 13;
-            var gripHeight = 19 + proximity * 7;
+            var gripWidth = 44 + proximity * 4;
+            var gripHeight = 19 + proximity * 2;
             var gripLeft = 50 - gripWidth / 2;
             var gripTop = gripY - gripHeight / 2;
             var shaftTip = p >= 0 ? gripY + 4 : gripY - 4;
             var shaft = Quad(new Point(44, 76), new Point(56, 76), new Point(54, shaftTip), new Point(46, shaftTip));
-            using (c.PushTransform(Matrix.CreateTranslation(3 + p, 3 + proximity * 2)))
-                c.DrawGeometry(Solid(Color.FromArgb((byte)(75 + proximity * 55), 0, 0, 0)), null, shaft);
+            using (c.PushTransform(Matrix.CreateTranslation(3 + p, 3 + proximity)))
+                c.DrawGeometry(Solid(Color.FromArgb((byte)(75 + proximity * 25), 0, 0, 0)), null, shaft);
             c.DrawEllipse(Ramp(Shade(metal, .55), Shade(metal, -.23), Shade(metal, -.67), true),
                 new Pen(Solid(Shade(metal, -.83)), 1), new Point(50, 76), 11, 12);
             c.DrawGeometry(Ramp(Shade(metal, .70 - p * .09), Shade(metal, -.06), Shade(metal, -.70 + p * .08), true),
@@ -66,12 +66,12 @@ public sealed class LeverSurface : ObservedSurface
             c.DrawLine(new Pen(Solid(Shade(housing, .39)), 1), new Point(35, 113), new Point(65, 113));
 
             var grip = new Rect(gripLeft, gripTop, gripWidth, gripHeight);
-            var shadow = new Rect(gripLeft + 2 + p, gripTop + 5 + proximity * 5, gripWidth, gripHeight);
-            c.DrawRectangle(Solid(Color.FromArgb((byte)(95 + proximity * 55), 0, 0, 0)), null, shadow, 5, 5);
+            var shadow = new Rect(gripLeft + 2 + p, gripTop + 5 + proximity * 2, gripWidth, gripHeight);
+            c.DrawRectangle(Solid(Color.FromArgb((byte)(95 + proximity * 25), 0, 0, 0)), null, shadow, 5, 5);
             var right = Quad(new Point(grip.Right - 5, grip.Top + 2), new Point(grip.Right + 2, grip.Top + 5),
-                new Point(grip.Right + 2, grip.Bottom + 3 + proximity * 3), new Point(grip.Right - 5, grip.Bottom));
+                new Point(grip.Right + 2, grip.Bottom + 3 + proximity), new Point(grip.Right - 5, grip.Bottom));
             c.DrawGeometry(Ramp(Shade(metal, -.38), Shade(metal, -.66), Shade(metal, -.78)), null, right);
-            var lower = new Rect(grip.Left + 2, grip.Bottom - 3, grip.Width - 3, 7 + proximity * 3);
+            var lower = new Rect(grip.Left + 2, grip.Bottom - 3, grip.Width - 3, 7 + proximity);
             c.DrawRectangle(Ramp(Shade(metal, -.12), Shade(metal, -.55), Shade(metal, -.75)),
                 new Pen(Solid(Shade(metal, -.83)), .7), lower, 3, 3);
             c.DrawRectangle(enabled
@@ -84,9 +84,9 @@ public sealed class LeverSurface : ObservedSurface
             {
                 var x = grip.Left + 6 + i * (grip.Width - 12) / 6;
                 c.DrawLine(new Pen(Solid(Shade(metal, -.30)), .75),
-                    new Point(x, grip.Top + 5), new Point(x - p * 1.3, grip.Bottom - 3));
+                    new Point(x, grip.Top + 5), new Point(x, grip.Bottom - 3));
                 c.DrawLine(new Pen(Solid(Shade(metal, .57)), .55),
-                    new Point(x + 1, grip.Top + 5), new Point(x + 1 - p * 1.3, grip.Bottom - 3));
+                    new Point(x + 1, grip.Top + 5), new Point(x + 1, grip.Bottom - 3));
             }
             if (ShowKeyboardFocus && lever.IsFocused && enabled)
                 c.DrawRectangle(null, new Pen(Brushes.Black, 1), face.Inflate(3), 15, 15);

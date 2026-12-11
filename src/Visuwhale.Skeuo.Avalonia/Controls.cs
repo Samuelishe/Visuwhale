@@ -13,6 +13,14 @@ namespace Visuwhale.Skeuo.Avalonia;
 
 public class MechanicalButton : Button
 {
+    public static readonly StyledProperty<Color?> MaterialColorProperty =
+        AvaloniaProperty.Register<MechanicalButton, Color?>(nameof(MaterialColor));
+    /// <summary>Optional enamel color. Null keeps the original Light/Dark finish.</summary>
+    public Color? MaterialColor
+    {
+        get => GetValue(MaterialColorProperty);
+        set => SetValue(MaterialColorProperty, value);
+    }
     // Button owns Click, Command, focus, pointer and keyboard semantics.
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
@@ -24,6 +32,14 @@ public class MechanicalButton : Button
 
 public class RotaryKnob : RangeBase
 {
+    public static readonly StyledProperty<Color?> MaterialColorProperty =
+        AvaloniaProperty.Register<RotaryKnob, Color?>(nameof(MaterialColor));
+    /// <summary>Optional machined face color. Null keeps the original Light/Dark finish.</summary>
+    public Color? MaterialColor
+    {
+        get => GetValue(MaterialColorProperty);
+        set => SetValue(MaterialColorProperty, value);
+    }
     public static readonly StyledProperty<double> StepProperty = AvaloniaProperty.Register<RotaryKnob, double>(nameof(Step), 0,
         validate: v => double.IsFinite(v) && v >= 0);
     public static readonly StyledProperty<bool> IsReadOnlyProperty = AvaloniaProperty.Register<RotaryKnob, bool>(nameof(IsReadOnly));

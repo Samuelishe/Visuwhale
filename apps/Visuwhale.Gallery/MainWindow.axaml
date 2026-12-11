@@ -33,20 +33,26 @@
             <Border Classes="sample" Name="ButtonsCard">
               <StackPanel Spacing="8"><TextBlock Text="MechanicalButton" FontSize="16" FontWeight="SemiBold" />
                 <WrapPanel>
-                  <StackPanel Classes="specimen"><s:MechanicalButton Name="ActionButton" AutomationProperties.Name="Primary command" /><TextBlock Text="{Binding #ActionButton.IsPressed, StringFormat='IsPressed · {0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:MechanicalButton Name="ActionButton" MaterialColor="{Binding LiveButtonColor}" AutomationProperties.Name="Primary command" /><TextBlock Text="{Binding #ActionButton.IsPressed, StringFormat='IsPressed · {0}'}" Classes="state" /></StackPanel>
                   <StackPanel Classes="specimen"><s:MechanicalButton Name="ContentButton" Content="AUX" AutomationProperties.Name="Auxiliary command" /><TextBlock Text="Content" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:MechanicalButton Name="BlueButton" MaterialColor="#83a7bf" AutomationProperties.Name="Blue command" /><TextBlock Text="Blue" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:MechanicalButton Name="CopperButton" MaterialColor="#c38e69" AutomationProperties.Name="Copper command" /><TextBlock Text="Copper" Classes="state" /></StackPanel>
                   <StackPanel Classes="specimen"><s:MechanicalButton Name="DisabledButton" IsEnabled="False" AutomationProperties.Name="Unavailable command" /><TextBlock Text="Disabled" Classes="state" /></StackPanel>
                 </WrapPanel>
+                <CheckBox Name="WarmButtonFinish" Content="Warm finish" />
                 <TextBlock Name="CommandCount" Text="Commands · 0" FontSize="12" />
               </StackPanel>
             </Border>
             <Border Classes="sample" Name="KnobsCard">
               <StackPanel Spacing="8"><TextBlock Text="RotaryKnob" FontSize="16" FontWeight="SemiBold" />
                 <WrapPanel>
-                  <StackPanel Classes="specimen"><s:RotaryKnob Name="MainKnob" Minimum="0" Maximum="100" Value="42" SmallChange="1" LargeChange="10" Step="1" AutomationProperties.Name="Output level" ToolTip.Tip="Drag around the centre" /><TextBlock Text="{Binding #MainKnob.Value, StringFormat='Value · {0:F0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RotaryKnob Name="MainKnob" MaterialColor="{Binding LiveKnobColor}" Minimum="0" Maximum="100" Value="42" SmallChange="1" LargeChange="10" Step="1" AutomationProperties.Name="Output level" ToolTip.Tip="Drag around the centre" /><TextBlock Text="{Binding #MainKnob.Value, StringFormat='Value · {0:F0}'}" Classes="state" /></StackPanel>
                   <StackPanel Classes="specimen"><s:RotaryKnob Name="ReadOnlyKnob" Minimum="0" Maximum="100" Value="75" IsReadOnly="True" AutomationProperties.Name="Read only level" /><TextBlock Text="{Binding #ReadOnlyKnob.Value, StringFormat='Read only · {0:F0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RotaryKnob Name="BlueKnob" MaterialColor="#789bb8" Minimum="0" Maximum="100" Value="35" AutomationProperties.Name="Blue level" /><TextBlock Text="Blue" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RotaryKnob Name="CopperKnob" MaterialColor="#bc8862" Minimum="0" Maximum="100" Value="65" AutomationProperties.Name="Copper level" /><TextBlock Text="Copper" Classes="state" /></StackPanel>
                   <StackPanel Classes="specimen"><s:RotaryKnob Name="DisabledKnob" Minimum="0" Maximum="100" Value="25" IsEnabled="False" AutomationProperties.Name="Unavailable level" /><TextBlock Text="{Binding #DisabledKnob.Value, StringFormat='Disabled · {0:F0}'}" Classes="state" /></StackPanel>
                 </WrapPanel>
+                <CheckBox Name="WarmKnobFinish" Content="Warm finish" />
                 <Slider Name="LevelSlider" Minimum="0" Maximum="100" Value="{Binding #MainKnob.Value, Mode=TwoWay}" HorizontalAlignment="Left" Width="280" AutomationProperties.Name="Output level" />
               </StackPanel>
             </Border>

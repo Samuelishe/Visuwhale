@@ -79,6 +79,19 @@ public sealed class InstrumentSurface : Control
         EndPoint = new RelativePoint(.9, 1, RelativeUnit.Relative),
         GradientStops = new GradientStops { new(Color.Parse(top), 0), new(Color.Parse(middle), .5), new(Color.Parse(bottom), 1) }
     };
+    private static Color Shade(Color color, double amount)
+    {
+        var target = amount >= 0 ? 255 : 0;
+        var strength = Math.Clamp(Math.Abs(amount), 0, 1);
+        byte Channel(byte value) => (byte)Math.Round(value + (target - value) * strength);
+        return Color.FromRgb(Channel(color.R), Channel(color.G), Channel(color.B));
+    }
+    private static LinearGradientBrush LitMetal(Color top, Color middle, Color bottom) => new()
+    {
+        StartPoint = new RelativePoint(.1, 0, RelativeUnit.Relative),
+        EndPoint = new RelativePoint(.9, 1, RelativeUnit.Relative),
+        GradientStops = new GradientStops { new(top, 0), new(middle, .5), new(bottom, 1) }
+    };
     private static void DrawButton(DrawingContext c, double w, double h, bool dark, MechanicalButton b, bool showKeyboardFocus)
     {
         var enabled = b.IsEffectivelyEnabled;
@@ -104,14 +117,21 @@ public sealed class InstrumentSurface : Control
             for (var spread = pressed ? 2 : 4; spread >= 1; spread--)
                 c.DrawRectangle(new SolidColorBrush(Color.FromArgb((byte)(30 - spread * 4), 0, 0, 0)), null,
                     face.Translate(new Vector(pressed ? .5 : 1.5, depth + 1)).Inflate(spread * .5), 6, 6);
-            c.DrawRectangle(LitMetal(dark ? "#4d5c4c" : "#939e85", dark ? "#293a29" : "#65755a", dark ? "#1c2c1f" : "#475b3e"),
+            var side = b.MaterialColor is { } sideColor
+                ? LitMetal(Shade(sideColor, -.10), Shade(sideColor, -.38), Shade(sideColor, -.68))
+                : LitMetal(dark ? "#4d5c4c" : "#939e85", dark ? "#293a29" : "#65755a", dark ? "#1c2c1f" : "#475b3e");
+            c.DrawRectangle(side,
                 new Pen(B("#263626"), .8), face.Translate(new Vector(0, depth)), 6, 6);
             var top = !enabled ? (dark ? "#828782" : "#cacdc5") : (dark ? "#aebba0" : "#fff9dc");
             var middle = !enabled ? (dark ? "#626b62" : "#afb7a8") : (dark ? "#697e60" : "#d5ddbc");
             var bottom = !enabled ? (dark ? "#4b554c" : "#8e9b87") : (dark ? "#425a3c" : "#a7b58e");
             if (pressed)
                 top = dark ? "#7c9070" : "#cad3ad";
-            c.DrawRectangle(LitMetal(top, middle, bottom), new Pen(B(pressed ? "#32452f" : (dark ? "#c3ccb5" : "#fffde7")), .8), face, 6, 6);
+            var finish = b.MaterialColor is { } faceColor
+                ? LitMetal(Shade(faceColor, enabled ? (pressed ? .30 : .58) : .28),
+                    Shade(faceColor, dark ? -.18 : .06), Shade(faceColor, enabled ? -.38 : -.48))
+                : LitMetal(top, middle, bottom);
+            c.DrawRectangle(finish, new Pen(B(pressed ? "#32452f" : (dark ? "#c3ccb5" : "#fffde7")), .8), face, 6, 6);
             // Fine brushing follows the material rather than adding a decorative layer.
             using (c.PushClip(new RoundedRect(face.Deflate(1), 5)))
             {
@@ -125,8 +145,6 @@ public sealed class InstrumentSurface : Control
                         GradientStops = new GradientStops { new(Color.FromArgb(72, 7, 14, 8), 0), new(Color.FromArgb(22, 7, 14, 8), .4), new(Colors.Transparent, 1) }
                     }, null, new Rect(face.X, face.Y, face.Width, Math.Min(10, face.Height)));
             }
-            if (enabled && b.IsPointerOver && !pressed)
-                c.DrawRectangle(null, new Pen(B(dark ? "#dce5ca" : "#ffffed"), 1), face.Deflate(1), 5, 5);
         }
         if (showKeyboardFocus && b.IsFocused && enabled)
             c.DrawRectangle(null, new Pen(Brushes.Black, 1), frame.Inflate(3), 14, 14);
@@ -139,19 +157,28 @@ public sealed class InstrumentSurface : Control
         var r = Math.Max(1, Math.Min(w, h) / 2 - 14);
         for (var i = 6; i > 0; i--)
             Circle(c, new SolidColorBrush(Color.FromArgb((byte)(17 - i), 0, 0, 0)), null, x + 2, y + 4, r + i);
-        Circle(c, LitMetal("#bfc8b7", "#73826e", "#344531"), new Pen(B(dark ? "#6d7f63" : "#7c8b71"), 1), x, y, r);
+        var material = k.MaterialColor;
+        var rim = material is { } rimColor
+            ? LitMetal(Shade(rimColor, .38), Shade(rimColor, -.24), Shade(rimColor, -.67))
+            : LitMetal("#bfc8b7", "#73826e", "#344531");
+        Circle(c, rim, new Pen(B(dark ? "#6d7f63" : "#7c8b71"), 1), x, y, r);
         for (var i = 0; i < 96; i++)
         {
             var a = i * Math.PI / 48;
             // Each flute's normal sees the same upper-left light as the frame/face.
             var illumination = Math.Max(0, -.6 * Math.Cos(a) - .8 * Math.Sin(a));
             var luminance = (byte)(enabled ? 105 + illumination * 116 : 107 + illumination * 63);
-            var col = Color.FromRgb(luminance, (byte)Math.Min(255, luminance + (enabled ? 9 : 3)), (byte)Math.Max(0, luminance - (enabled ? 13 : 1)));
+            var col = material is { } fluteColor
+                ? Shade(fluteColor, -.48 + illumination * (enabled ? .95 : .55))
+                : Color.FromRgb(luminance, (byte)Math.Min(255, luminance + (enabled ? 9 : 3)), (byte)Math.Max(0, luminance - (enabled ? 13 : 1)));
             var p = new Point(x + Math.Cos(a) * (r - 1), y + Math.Sin(a) * (r - 1));
             c.DrawLine(new Pen(new SolidColorBrush(col), 1), p, new Point(x + Math.Cos(a) * (r - 7), y + Math.Sin(a) * (r - 7)));
         }
         Circle(c, B("#1d2a1c"), new Pen(B(dark ? "#7c8d71" : "#c3ceae"), .7), x, y, r - 8);
-        var face = !enabled ? LitMetal(dark ? "#7b827d" : "#c5cac1", dark ? "#5e6860" : "#a3afa1", dark ? "#46534a" : "#7f917f")
+        var face = material is { } faceColor
+            ? LitMetal(Shade(faceColor, enabled ? (dark ? .30 : .65) : .30),
+                Shade(faceColor, dark ? -.18 : .03), Shade(faceColor, enabled ? -.45 : -.55))
+            : !enabled ? LitMetal(dark ? "#7b827d" : "#c5cac1", dark ? "#5e6860" : "#a3afa1", dark ? "#46534a" : "#7f917f")
             : LitMetal(dark ? "#a4b497" : "#fffde3", dark ? "#637d58" : "#cedabb", dark ? "#384f30" : "#91a67e");
         Circle(c, face, new Pen(B(enabled ? "#24391e" : "#536354"), 1.2), x, y - 1, r - 11);
         for (var i = 0; i <= 10; i++)

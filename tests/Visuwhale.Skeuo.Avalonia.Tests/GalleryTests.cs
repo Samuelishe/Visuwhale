@@ -37,6 +37,33 @@ public class GalleryTests
     }
 
     [AvaloniaFact]
+    public void Button_and_knob_gallery_materials_change_only_the_bound_instance()
+    {
+        var w = new MainWindow();
+        try
+        {
+            w.Show();
+            w.UpdateLayout();
+            var button = w.FindControl<MechanicalButton>("ActionButton")!;
+            var knob = w.FindControl<RotaryKnob>("MainKnob")!;
+            var blueButton = w.FindControl<MechanicalButton>("BlueButton")!;
+            var blueKnob = w.FindControl<RotaryKnob>("BlueKnob")!;
+            var lens = w.FindControl<LensIndicator>("MainLens")!;
+            var lensColor = lens.LensColor;
+            Assert.Null(button.MaterialColor);
+            Assert.Null(knob.MaterialColor);
+            w.FindControl<CheckBox>("WarmButtonFinish")!.IsChecked = true;
+            w.FindControl<CheckBox>("WarmKnobFinish")!.IsChecked = true;
+            Assert.Equal(Color.Parse("#c38e69"), button.MaterialColor);
+            Assert.Equal(Color.Parse("#bc8862"), knob.MaterialColor);
+            Assert.Equal(Color.Parse("#83a7bf"), blueButton.MaterialColor);
+            Assert.Equal(Color.Parse("#789bb8"), blueKnob.MaterialColor);
+            Assert.Equal(lensColor, lens.LensColor);
+        }
+        finally { w.Close(); }
+    }
+
+    [AvaloniaFact]
     public void Sample_selection_retains_individual_sizes_and_view_scale_does_not_resize_controls()
     {
         var w = new MainWindow();
@@ -55,6 +82,8 @@ public class GalleryTests
             var editor = w.Editor;
             var verticalFader = Array.FindIndex(editor.Samples.ToArray(), s => s.Label == "Fader / Vertical");
             var horizontalFader = Array.FindIndex(editor.Samples.ToArray(), s => s.Label == "Fader / Horizontal");
+            var disabledKnob = Array.FindIndex(editor.Samples.ToArray(), s => s.Label == "Knob / Disabled");
+            var firstKnob = Array.FindIndex(editor.Samples.ToArray(), s => s.Label == "Knob / Value");
             Size().Value = 72;
             Assert.Equal(72, editor.Samples[0].Control.Width);
             picker.SelectedIndex = 1;
@@ -82,9 +111,9 @@ public class GalleryTests
             Assert.Equal(72, Size().Value);
             Assert.Equal(192, editor.Samples[1].Control.Width);
             // Disabled specimens are selected via the host, so their size can also be edited.
-            picker.SelectedIndex = 5;
+            picker.SelectedIndex = disabledKnob;
             Size().Value = 144;
-            Assert.Equal(144, editor.Samples[5].Control.Width);
+            Assert.Equal(144, editor.Samples[disabledKnob].Control.Width);
             var widths = editor.Samples.Select(s => s.Control.Width).ToArray();
             scale.Value = 1.5;
             Dispatcher.UIThread.RunJobs();
@@ -94,7 +123,7 @@ public class GalleryTests
             Assert.Equal(192, Size().Value);
             Assert.Equal(72, editor.Samples[0].Size);
             w.FindControl<ListBox>("Navigation")!.SelectedIndex = 2;
-            Assert.Same(editor.Samples[3], editor.Selected);
+            Assert.Same(editor.Samples[firstKnob], editor.Selected);
             w.FindControl<ListBox>("Navigation")!.SelectedIndex = 1;
             Assert.Equal(72, Size().Value);
             Assert.Equal(192, editor.Samples[1].Control.Width);

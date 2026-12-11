@@ -54,9 +54,13 @@ try {
         try { [xml]$metadata=$reader.ReadToEnd() } finally { $reader.Dispose() }
         $license=$metadata.SelectSingleNode("//*[local-name()='license']")
         if($null -eq $license -or $license.GetAttribute('type') -ne 'expression' -or $license.InnerText -ne '0BSD') { throw 'Expected SPDX PackageLicenseExpression=0BSD' }
+        $description=$metadata.SelectSingleNode("//*[local-name()='description']").InnerText
+        foreach($control in @('MechanicalButton','RotaryKnob','LensIndicator','LeverSwitch','FaderSlider')) {
+            if(!$description.Contains($control,[StringComparison]::Ordinal)) { throw "Package description omits $control" }
+        }
         [xml]$projectMetadata=Get-Content src/Visuwhale.Skeuo.Avalonia/Visuwhale.Skeuo.Avalonia.csproj -Raw
         if($projectMetadata.SelectSingleNode('//PackageLicenseFile|//PackageLicenseUrl')) { throw 'Do not combine license expression with file/URL properties' }
-        @{version=$packageVersion.Trim();license=$license.InnerText;licenseType=$license.GetAttribute('type');consumerReference='PackageReference'} | ConvertTo-Json | Set-Content artifacts/package-metadata.json
+        @{version=$packageVersion.Trim();description=$description;license=$license.InnerText;licenseType=$license.GetAttribute('type');consumerReference='PackageReference'} | ConvertTo-Json | Set-Content artifacts/package-metadata.json
         if($entries | Where-Object { $_ -match 'Gallery|design/|\.cs$' }) { throw 'Unexpected runtime package content' }
     } finally { $archive.Dispose() }
     dotnet run --project $project -c Release --no-build -- --verify --output (Join-Path $root 'artifacts/screenshots/package-consumer.png')

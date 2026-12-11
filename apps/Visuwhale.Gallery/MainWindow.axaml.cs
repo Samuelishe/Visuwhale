@@ -17,9 +17,13 @@ public partial class MainWindow : Window
         Editor = new SampleEditor([
             new("Button / Normal", ActionButton, 104, .78),
             new("Button / Content", ContentButton, 136, .78),
+            new("Button / Blue", BlueButton, 104, .78),
+            new("Button / Copper", CopperButton, 104, .78),
             new("Button / Disabled", DisabledButton, 104, .78),
             new("Knob / Value", MainKnob, 156, category: "Knobs"),
             new("Knob / Read only", ReadOnlyKnob, 120, category: "Knobs"),
+            new("Knob / Blue", BlueKnob, 120, category: "Knobs"),
+            new("Knob / Copper", CopperKnob, 120, category: "Knobs"),
             new("Knob / Disabled", DisabledKnob, 156, category: "Knobs"),
             new("Lens / Signal", MainLens, 80, category: "Indicators"),
             new("Lens / On", WarmLens, 80, category: "Indicators"),
@@ -38,6 +42,10 @@ public partial class MainWindow : Window
             new("Fader / Disabled", DisabledFader, 220, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders")
         ]);
         DataContext = Editor;
+        WarmButtonFinish.IsCheckedChanged += (_, _) =>
+            Editor.LiveButtonColor = WarmButtonFinish.IsChecked == true ? Color.Parse("#c38e69") : null;
+        WarmKnobFinish.IsCheckedChanged += (_, _) =>
+            Editor.LiveKnobColor = WarmKnobFinish.IsChecked == true ? Color.Parse("#bc8862") : null;
         WarmLeverFinish.IsCheckedChanged += (_, _) =>
         {
             var warm = WarmLeverFinish.IsChecked == true;

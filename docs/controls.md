@@ -10,11 +10,13 @@ cancellation and automation) are owned by [mechanical-controls.md](mechanical-co
 ## MechanicalButton : Button
 
 Inherits Content, Click, Command, CommandParameter, IsPressed and standard Button keyboard and
-pointer semantics. Released, hover, pressed, focused and disabled have distinct rendering.
+pointer semantics. Hover adds no outline; pressed, keyboard focused and disabled retain their states.
 Pressed lowers the face. A thin black outline marks keyboard focus (:focus-visible); pointer
 interaction adds no focus outline and clears it even on an already focused control.
 Optional content is hosted by ContentPresenter.
 Automation is inherited Button Invoke semantics, not a second custom command system.
+`MaterialColor` (`Color?`, default null) changes this instance's enamel face and side material.
+Null preserves the original Light/Dark palette. The bound color updates the drawing at runtime.
 
 ## RotaryKnob : RangeBase
 
@@ -40,6 +42,8 @@ Automation peer reports Slider and IRangeValueProvider (range, increments, read-
 value and SetValue). It is not exposed as a text edit or button.
 Keyboard focus uses a thin black outline; pointer capture focuses with NavigationMethod.Pointer
 and clears :focus-visible. Actual focus still supports keyboard/wheel input after a click.
+`MaterialColor` (`Color?`, default null) changes this instance's machined face, rim and flutes.
+Null preserves the original Light/Dark palette. The bound color updates the drawing at runtime.
 
 ## LensIndicator : TemplatedControl
 

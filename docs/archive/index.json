@@ -1,1 +1,25 @@
-{"schemaVersion":1,"entries":[]}
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "path": "docs/archive/work-log/work-log-0001-476415b67e5b.md",
+      "entries": 11,
+      "ids": [
+        "SLICE-001",
+        "INPUT-001",
+        "KNOWLEDGE-001",
+        "VERIFY-001",
+        "VERIFY-002",
+        "GALLERY-002",
+        "FOCUS-002",
+        "LENS-003",
+        "LEVER-004",
+        "LEVER-MATERIAL-004",
+        "LEVER-DEPTH-004"
+      ],
+      "reason": "work-log-budget",
+      "sha256": "476415b67e5bf14d71ab206883f71179d594ac4f2f347765d8906b751814a10d",
+      "archivedUtc": "2026-12-11T10:22:44.5559280Z"
+    }
+  ]
+}

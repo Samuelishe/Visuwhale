@@ -35,6 +35,8 @@ arrow keys, Page Up/Down, Home/End and wheel when focused. Clockwise increases V
 covers the range. Pressing does not jump Value. Step=0 is continuous; positive Step snaps user
 changes relative to Minimum. Configure SmallChange >= Step. IsReadOnly blocks user/automation
 input but permits bound model updates. Capture cancels on release/loss/disable/read-only/detach.
+Button and knob each expose bindable nullable MaterialColor. Null keeps their original Light/Dark
+finish; a color changes that instance's lit face (and the knob's rim/flutes) during runtime.
 
 Lens is passive, not a button. Use a separate switch to change IsOn. Set AutomationProperties.Name
 for every instance; knob reports Slider/RangeValue, lens Text with On/Off. External screen-reader
