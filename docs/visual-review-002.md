@@ -98,7 +98,8 @@ detail-knob-tab/pointer-focus-3x. Manifest обновлён хэшами rendere
 - Лица материалов всё ещё процедурные линейные градиенты; естественность эмали и пластики
   требует оценки владельца в живом окне. Дизайн не объявлен принятым.
 - В узком окне/при 150% не все карточки видны одновременно; вертикальная прокрутка предусмотрена.
-- Системный DPI Windows, внешняя screen-reader/UIA сессия, другие ОС и hosted GitHub CI не проверялись.
+- Системный DPI Windows, внешняя screen-reader/UIA сессия и другие ОС остаются вне этого visual review.
+  Hosted CI имеет отдельную историю в GitHub Actions.
 
 Пакет: `artifacts/packages/Visuwhale.Skeuo.Avalonia.0.0.0-dev.2.nupkg`.
 SHA-256: `d6f5e15779d8445fc49e04e33d5293561524bb88cfee08713b553ce9964da4b1`.

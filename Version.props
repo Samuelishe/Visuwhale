@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <VisuwhaleVersionBase>0.0.0</VisuwhaleVersionBase>
-    <VisuwhaleCheckpoint>3</VisuwhaleCheckpoint>
+    <VisuwhaleCheckpoint>4</VisuwhaleCheckpoint>
     <VisuwhaleChannel>dev</VisuwhaleChannel>
     <VisuwhaleDisplayVersion>$(VisuwhaleVersionBase).$([System.Int32]::Parse('$(VisuwhaleCheckpoint)').ToString('D4'))</VisuwhaleDisplayVersion>
     <VisuwhalePackageVersion>$(VisuwhaleVersionBase)-$(VisuwhaleChannel).$(VisuwhaleCheckpoint)</VisuwhalePackageVersion>

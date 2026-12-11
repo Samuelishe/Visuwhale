@@ -26,6 +26,8 @@ jobs:
           path: |
             artifacts/packages/*.nupkg
             artifacts/screenshots/*.png
+            artifacts/screenshots/slice-004/*.png
             artifacts/package-contents.txt
+            artifacts/package-metadata.json
           retention-days: 7
           if-no-files-found: ignore

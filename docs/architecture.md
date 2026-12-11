@@ -16,6 +16,11 @@ are drawn with DrawingContext: lathed rings, 96 radial knurls, engraved index, b
 layered cast shadow and radial lens illumination. No direct SkiaSharp, GPU lifetime objects,
 external image assets, network access, or Gallery-owned control templates are required.
 
+LeverSwitch inherits ToggleButton; FaderSlider inherits Slider and retains its real Track/Thumb.
+Their themes live in Mechanical.axaml and drawings in independent LeverSurface/FaderChannel/
+FaderCap classes, with ObservedSurface handling owner subscriptions and invalidation. The original
+three-control renderer is unchanged. No Gallery classes/resources enter the library.
+
 The surface subscribes to its owner while attached and unsubscribes on detach. Invalidations
 track state/value changes. Theme changes redraw through inherited ActualThemeVariant. Theme
 resource dictionaries supply content ink. Disabled button/knob use opaque matte materials; the indicator uses reduced opacity. Indicator

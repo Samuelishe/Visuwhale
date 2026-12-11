@@ -36,7 +36,7 @@ function Get-VwFiles {
         if ($p -match '(^|/)(bin|obj|artifacts|\.git|\.idea|private|sensitive|node_modules)(/|$)' -or
             $p -match '(^|/)\.(env|secrets)|\.(pem|key|pfx|p12)$') { continue }
         if (!$IncludeArchive -and $p.StartsWith('docs/archive/')) { continue }
-        if ($p -notmatch '\.(md|cs|axaml|csproj|props|ps1|psm1|json|config|yml)$' -and $p -notin @('.gitignore','.editorconfig','.gitattributes')) { continue }
+        if ($p -notmatch '\.(md|cs|axaml|csproj|props|ps1|psm1|json|config|yml)$' -and $p -notin @('.gitignore','.editorconfig','.gitattributes','LICENSE')) { continue }
         $full = Resolve-VwPath $Root $p
         if (Test-Path -LiteralPath $full -PathType Leaf) { $p }
     }

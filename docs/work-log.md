@@ -53,3 +53,21 @@ Checkpoint 0002: удалены слоганы/постоянные инстру
 По новому скриншоту владельца удалён единственный нижний горизонтальный декоративный штрих DrawLine у LensIndicator. Верхний блик, glow, материал и ободок не менялись; button/knob и Gallery поведение сохранены. Правило записано в AGENTS/design. Один корректирующий checkpoint 0003, без MINOR/PATCH bump.
 
 Проверка: Debug/Release build 0 warnings/errors, tests 25/25; 12 baselines явно обновлены и затем проверены без update flag; pack/consumer 0.0.0-dev.3 PASS. Native Light/Dark LED frames и 3x fragment просмотрены в artifacts/screenshots/lens-cleanup. Commit/push не выполнялись.
+
+## 2026-12-11 — LEVER-004
+
+LeverSwitch получил непрерывное положение при drag, фиксаторы с гистерезисом и подавление Click после drag. FaderSlider и линза сохранены.
+
+Проверка: Build 0/0; tests 46/46; package consumer PASS; doc-check PASS; native Gallery: 41 mouse move с шагом 2 DIP и паузой 80 мс, промежуточные кадры и фиксация после release просмотрены. Приёмка владельца открыта.
+
+## 2026-12-11 — LEVER-MATERIAL-004
+
+Перестроен рисунок LeverSwitch: неподвижная посадка, шарнир, стержень и объёмная рукоятка с перекрытиями, тенями и светом от положения. Добавлены bindable HousingColor/MetalColor, Gallery сравнения состояний, материалов и размеров.
+
+Проверка: Финальные build 0/0, tests 48/48 без update flag, package consumer PASS, doc-check PASS. Шесть baselines явно обновлены и просмотрены; native Gallery Light/Dark, 3x states/materials/sizes, смена цвета по binding и медленный drag просмотрены. Визуальная приёмка владельца открыта.
+
+## 2026-12-11 — LEVER-DEPTH-004
+
+Исправлена перспектива LeverSwitch: видимая рукоятка максимальна в центре дуги и плавно уменьшается к обоим крайним фиксаторам; глубина боковой грани и контактная тень следуют тому же параметру.
+
+Проверка: В живой Gallery просмотрены 9 кадров Light и 9 Dark с шагом 10 DIP между снимками и 80 мс между mouse move; 3x край/центр/край просмотрен. Build 0/0, tests 48/48 после явного обновления шести baselines, package consumer PASS. Визуальная приёмка владельца открыта.

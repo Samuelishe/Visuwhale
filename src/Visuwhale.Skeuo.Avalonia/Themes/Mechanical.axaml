@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" xmlns:d="using:Visuwhale.Skeuo.Avalonia.Drawing">
+  <ControlTheme x:Key="{x:Type s:LeverSwitch}" TargetType="s:LeverSwitch">
+    <Setter Property="MinWidth" Value="64" /><Setter Property="MinHeight" Value="96" />
+    <Setter Property="Width" Value="100" /><Setter Property="Height" Value="150" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template"><ControlTemplate><Grid><d:LeverSurface Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}" /><ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="8,0,8,8" FontSize="10" TextElement.Foreground="{DynamicResource SkeuoInk}" IsHitTestVisible="False" /></Grid></ControlTemplate></Setter>
+    <Style Selector="^:focus-visible /template/ d|LeverSurface"><Setter Property="ShowKeyboardFocus" Value="True" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="FaderTrackButton" TargetType="Button">
+    <Setter Property="Focusable" Value="False" /><Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template"><ControlTemplate><Border Background="Transparent" /></ControlTemplate></Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="FaderThumb" TargetType="Thumb">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template"><ControlTemplate><Grid Background="Transparent"><d:FaderCap Owner="{Binding $parent[s:FaderSlider]}" IsHitTestVisible="False" /></Grid></ControlTemplate></Setter>
+    <Style Selector="^:pressed /template/ d|FaderCap"><Setter Property="IsEngaged" Value="True" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type s:FaderSlider}" TargetType="s:FaderSlider">
+    <Setter Property="MinWidth" Value="92" /><Setter Property="MinHeight" Value="140" />
+    <Setter Property="Width" Value="92" /><Setter Property="Height" Value="260" /><Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template"><ControlTemplate><Grid>
+      <d:FaderChannel Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" />
+      <Track Name="PART_Track" Margin="16,18" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}" Orientation="{TemplateBinding Orientation}" IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+        <Track.DecreaseButton><Button Name="PART_DecreaseButton" Theme="{StaticResource FaderTrackButton}" /></Track.DecreaseButton>
+        <Track.Thumb><Thumb Name="PART_Thumb" Width="58" Height="34" Theme="{StaticResource FaderThumb}" /></Track.Thumb>
+        <Track.IncreaseButton><Button Name="PART_IncreaseButton" Theme="{StaticResource FaderTrackButton}" /></Track.IncreaseButton>
+      </Track>
+    </Grid></ControlTemplate></Setter>
+    <Style Selector="^:horizontal"><Setter Property="Width" Value="260" /><Setter Property="Height" Value="92" /><Setter Property="MinWidth" Value="140" /><Setter Property="MinHeight" Value="92" /></Style>
+    <Style Selector="^:horizontal /template/ Track"><Setter Property="Margin" Value="18,16" /></Style>
+    <Style Selector="^:horizontal /template/ Thumb"><Setter Property="Width" Value="34" /><Setter Property="Height" Value="58" /></Style>
+    <Style Selector="^:focus-visible /template/ d|FaderChannel"><Setter Property="ShowKeyboardFocus" Value="True" /></Style>
+  </ControlTheme>
+</ResourceDictionary>
+

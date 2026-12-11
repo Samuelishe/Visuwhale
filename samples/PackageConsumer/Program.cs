@@ -36,13 +36,15 @@ internal static class Program
             // Compiled AXAML is resolved by ResourceInclude, not exposed as a raw AssetLoader file.
             if (!w.TryFindResource("SkeuoInk", out var ink) || ink is not global::Avalonia.Media.IBrush)
                 throw new Exception("Missing material dictionary from installed package");
-            var controls = w.GetVisualDescendants().OfType<global::Avalonia.Controls.Primitives.TemplatedControl>().Where(c => c is MechanicalButton or RotaryKnob or LensIndicator).ToArray();
-            if (controls.Length != 3 || controls.Any(c => c.Template == null || !c.GetVisualDescendants().Any())) throw new Exception("Package templates missing");
+            var controls = w.GetVisualDescendants().OfType<global::Avalonia.Controls.Primitives.TemplatedControl>().Where(c => c is MechanicalButton or RotaryKnob or LensIndicator or LeverSwitch or FaderSlider).ToArray();
+            if (controls.Length != 5 || controls.Any(c => c.Template == null || !c.GetVisualDescendants().Any())) throw new Exception("Package templates missing");
+            var fader = controls.OfType<FaderSlider>().Single();
+            if (!fader.GetVisualDescendants().OfType<global::Avalonia.Controls.Primitives.Thumb>().Any()) throw new Exception("Installed fader has no real Thumb");
             AvaloniaHeadlessPlatform.ForceRenderTimerTick();
             using var frame = w.CaptureRenderedFrame() ?? throw new Exception("No rendered frame");
             var dest = args.SkipWhile(a => a != "--output").Skip(1).FirstOrDefault() ?? "consumer.png";
             frame.Save(dest, PngBitmapEncoderOptions.Default);
-            Console.WriteLine("PASS: installed package, three templates, material resources, Skia frame: " + dest);
+            Console.WriteLine("PASS: installed package, five templates, real fader Thumb, material resources, Skia frame: " + dest);
             return 0;
         }
         finally { w.Close(); }

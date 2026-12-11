@@ -37,6 +37,9 @@ foreach($p in Get-VwFiles $root -IncludeArchive | Where-Object { $_.EndsWith('.m
             if([regex]::Matches($text,'(?m)^## ').Count -ge $policy.maxEntries) { $errors.Add('Work log entry threshold reached; rotate before appending') }
         }
     }
+    # Immutable work-log copies retain paths relative to their original docs/ location.
+    # Their integrity and index completeness are verified below, without rewriting history.
+    if($p.StartsWith('docs/archive/work-log/')) { continue }
     # Ignore fenced examples. Check local target paths, including anchors' target documents.
     $withoutCode=[regex]::Replace($text,'(?ms)^```.*?^```[^\n]*','')
     foreach($match in [regex]::Matches($withoutCode,'\[[^\]]+\]\(([^\s)]+)\)')) {

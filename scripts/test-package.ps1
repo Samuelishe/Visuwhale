@@ -49,6 +49,14 @@ try {
         $entries=$archive.Entries.FullName
         $entries | Set-Content artifacts/package-contents.txt
         if($entries -notcontains 'lib/net10.0/Visuwhale.Skeuo.Avalonia.dll') { throw 'Missing package assembly' }
+        $nuspec=$archive.Entries | Where-Object { $_.FullName -like '*.nuspec' }
+        $reader=[IO.StreamReader]::new($nuspec.Open())
+        try { [xml]$metadata=$reader.ReadToEnd() } finally { $reader.Dispose() }
+        $license=$metadata.SelectSingleNode("//*[local-name()='license']")
+        if($null -eq $license -or $license.GetAttribute('type') -ne 'expression' -or $license.InnerText -ne '0BSD') { throw 'Expected SPDX PackageLicenseExpression=0BSD' }
+        [xml]$projectMetadata=Get-Content src/Visuwhale.Skeuo.Avalonia/Visuwhale.Skeuo.Avalonia.csproj -Raw
+        if($projectMetadata.SelectSingleNode('//PackageLicenseFile|//PackageLicenseUrl')) { throw 'Do not combine license expression with file/URL properties' }
+        @{version=$packageVersion.Trim();license=$license.InnerText;licenseType=$license.GetAttribute('type');consumerReference='PackageReference'} | ConvertTo-Json | Set-Content artifacts/package-metadata.json
         if($entries | Where-Object { $_ -match 'Gallery|design/|\.cs$' }) { throw 'Unexpected runtime package content' }
     } finally { $archive.Dispose() }
     dotnet run --project $project -c Release --no-build -- --verify --output (Join-Path $root 'artifacts/screenshots/package-consumer.png')

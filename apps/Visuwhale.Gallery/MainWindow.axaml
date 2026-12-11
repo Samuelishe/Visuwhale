@@ -11,7 +11,7 @@
           <TextBlock Text="visuwhale" FontSize="25" FontWeight="SemiBold" Foreground="#e4e8e3" />
           <TextBlock Text="Skeuo" Foreground="#b1beb5" FontSize="16" Margin="0,18,0,0" />
           <ListBox Name="Navigation" SelectedIndex="0" Background="Transparent" Foreground="#d5ded7">
-            <ListBoxItem Content="All controls" /><ListBoxItem Content="Buttons" /><ListBoxItem Content="Knobs" /><ListBoxItem Content="Indicators" />
+            <ListBoxItem Content="All controls" /><ListBoxItem Content="Buttons" /><ListBoxItem Content="Knobs" /><ListBoxItem Content="Indicators" /><ListBoxItem Content="Levers" /><ListBoxItem Content="Faders" />
           </ListBox>
         </StackPanel>
         <TextBlock Name="VersionLabel" DockPanel.Dock="Bottom" Foreground="#9baaa1" FontSize="11" Margin="0,24,0,0" />
@@ -23,7 +23,7 @@
         <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Skeuo" FontSize="28" FontWeight="SemiBold" /><ToggleSwitch Grid.Column="1" Name="DarkMode" Content="Dark" /></Grid>
         <WrapPanel>
           <StackPanel Margin="0,0,16,8" Spacing="4"><TextBlock Text="Sample" FontSize="12" /><ComboBox Name="SamplePicker" Width="215" ItemsSource="{Binding Samples}" SelectedItem="{Binding Selected, Mode=TwoWay}"><ComboBox.ItemTemplate><DataTemplate x:DataType="g:GallerySample"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel>
-          <StackPanel Width="145" Margin="0,0,24,8" Spacing="4"><TextBlock Text="{Binding SelectedSize, StringFormat='Size · {0:F0} DIP'}" FontSize="12" /><Slider Name="SampleSize" Minimum="72" Maximum="192" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding SelectedSize, Mode=TwoWay}" AutomationProperties.Name="Selected sample size" /></StackPanel>
+          <ContentControl Width="145" Margin="0,0,24,8" Content="{Binding Selected}"><ContentControl.ContentTemplate><DataTemplate x:DataType="g:GallerySample"><StackPanel Spacing="4"><TextBlock Text="{Binding SizeLabel}" FontSize="12" /><Slider Name="SampleSize" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Size, Mode=TwoWay}" AutomationProperties.Name="Selected sample size" /></StackPanel></DataTemplate></ContentControl.ContentTemplate></ContentControl>
           <StackPanel Width="145" Margin="0,0,0,8" Spacing="4"><TextBlock Text="{Binding #ViewScale.Value, StringFormat='View scale · {0:P0}'}" FontSize="12" /><Slider Name="ViewScale" Minimum="0.75" Maximum="1.5" Value="1" AutomationProperties.Name="View scale" /></StackPanel>
         </WrapPanel>
       </StackPanel>
@@ -60,10 +60,46 @@
                 <ToggleSwitch Name="LensSwitch" IsChecked="True" Content="Signal" />
               </StackPanel>
             </Border>
+            <Border Classes="sample" Name="LeversCard">
+              <StackPanel Spacing="8"><TextBlock Text="LeverSwitch" FontSize="16" FontWeight="SemiBold" />
+                <TextBlock Text="States" FontSize="12" />
+                <WrapPanel>
+                  <StackPanel Classes="specimen"><s:LeverSwitch Name="MainLever" IsThreeState="True" HousingColor="{Binding LiveHousingColor}" MetalColor="{Binding LiveMetalColor}" AutomationProperties.Name="Three state lever" /><TextBlock Text="{Binding #MainLever.IsChecked, StringFormat='IsChecked · {0}', TargetNullValue='IsChecked · null'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LeverSwitch Name="NeutralLever" IsChecked="{x:Null}" IsThreeState="True" AutomationProperties.Name="Neutral lever" /><TextBlock Text="Neutral" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LeverSwitch Name="OnLever" IsChecked="True" AutomationProperties.Name="On lever" /><TextBlock Text="On" Classes="state" /></StackPanel>
+                </WrapPanel>
+                <CheckBox Name="WarmLeverFinish" Content="Warm finish" />
+                <TextBlock Text="Materials" FontSize="12" />
+                <WrapPanel>
+                  <StackPanel Classes="specimen"><s:LeverSwitch Name="SteelLever" IsChecked="{x:Null}" HousingColor="#8c9fa4" MetalColor="#b9cbd0" AutomationProperties.Name="Steel lever" /><TextBlock Text="Steel" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LeverSwitch Name="BrassLever" IsChecked="{x:Null}" HousingColor="#a89672" MetalColor="#d0aa65" AutomationProperties.Name="Brass lever" /><TextBlock Text="Brass" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LeverSwitch Name="GraphiteLever" IsChecked="{x:Null}" HousingColor="#707a75" MetalColor="#8b9b91" AutomationProperties.Name="Graphite lever" /><TextBlock Text="Graphite" Classes="state" /></StackPanel>
+                </WrapPanel>
+                <TextBlock Text="Sizes" FontSize="12" />
+                <WrapPanel>
+                  <StackPanel Classes="specimen"><s:LeverSwitch Name="SmallLever" IsChecked="False" AutomationProperties.Name="Small lever" /><TextBlock Text="72 DIP" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LeverSwitch Name="LargeLever" IsChecked="True" AutomationProperties.Name="Large lever" /><TextBlock Text="144 DIP" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LeverSwitch Name="DisabledLever" IsChecked="True" IsEnabled="False" AutomationProperties.Name="Unavailable lever" /><TextBlock Text="Disabled" Classes="state" /></StackPanel>
+                </WrapPanel>
+                <CheckBox Content="IsChecked" IsThreeState="True" IsChecked="{Binding #MainLever.IsChecked, Mode=TwoWay}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="sample" Name="FadersCard">
+              <StackPanel Spacing="8"><TextBlock Text="FaderSlider" FontSize="16" FontWeight="SemiBold" />
+                <WrapPanel>
+                  <StackPanel Classes="specimen"><s:FaderSlider Name="MainFader" Minimum="0" Maximum="100" Value="42" SmallChange="1" LargeChange="10" AutomationProperties.Name="Channel level" /><TextBlock Text="{Binding #MainFader.Value, StringFormat='Value · {0:F0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:FaderSlider Name="HorizontalFader" Orientation="Horizontal" Minimum="0" Maximum="100" Value="65" AutomationProperties.Name="Horizontal channel level" /><TextBlock Text="{Binding #HorizontalFader.Value, StringFormat='Horizontal · {0:F0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:FaderSlider Name="DisabledFader" Minimum="0" Maximum="100" Value="25" IsEnabled="False" AutomationProperties.Name="Unavailable channel" /><TextBlock Text="{Binding #DisabledFader.Value, StringFormat='Disabled · {0:F0}'}" Classes="state" /></StackPanel>
+                </WrapPanel>
+                <Slider Width="240" HorizontalAlignment="Left" Minimum="0" Maximum="100" Value="{Binding #MainFader.Value, Mode=TwoWay}" AutomationProperties.Name="Channel level editor" />
+              </StackPanel>
+            </Border>
           </StackPanel>
         </LayoutTransformControl>
       </ScrollViewer>
     </Grid>
   </Grid>
 </Window>
+
+
 

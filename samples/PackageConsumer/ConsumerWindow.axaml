@@ -1,6 +1,6 @@
-<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" x:Class="PackageConsumer.ConsumerWindow" Width="520" Height="260" Title="Visuwhale · installed NuGet consumer" Background="#d9ddcc">
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" x:Class="PackageConsumer.ConsumerWindow" Width="800" Height="380" Title="Visuwhale PackageConsumer" Background="#d9ddcc">
   <StackPanel Margin="24" Spacing="16">
-    <TextBlock Text="Installed package / no ProjectReference" />
-    <StackPanel Orientation="Horizontal" Spacing="24"><s:MechanicalButton AutomationProperties.Name="Test command" /><s:RotaryKnob Minimum="0" Maximum="100" Value="65" AutomationProperties.Name="Level" /><s:LensIndicator IsOn="True" AutomationProperties.Name="Signal" /></StackPanel>
+    <TextBlock Text="PackageConsumer" />
+    <StackPanel Orientation="Horizontal" Spacing="24"><s:MechanicalButton AutomationProperties.Name="Test command" /><s:RotaryKnob Minimum="0" Maximum="100" Value="65" AutomationProperties.Name="Level" /><s:LensIndicator IsOn="True" AutomationProperties.Name="Signal" /><s:LeverSwitch IsChecked="True" AutomationProperties.Name="Routing" /><s:FaderSlider Minimum="0" Maximum="100" Value="65" AutomationProperties.Name="Channel level" /></StackPanel>
   </StackPanel>
 </Window>

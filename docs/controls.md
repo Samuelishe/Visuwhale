@@ -4,6 +4,9 @@ Connect `avares://Visuwhale.Skeuo.Avalonia/Themes/Skeuo.axaml` in Application.Re
 Namespace: `Visuwhale.Skeuo.Avalonia`. All controls permit Width/Height and respond to Light/Dark.
 Instances have no mandatory text. Consumer must set AutomationProperties.Name meaningfully.
 
+LeverSwitch and FaderSlider contracts (three-state toggle, both slider orientations, gesture
+cancellation and automation) are owned by [mechanical-controls.md](mechanical-controls.md).
+
 ## MechanicalButton : Button
 
 Inherits Content, Click, Command, CommandParameter, IsPressed and standard Button keyboard and

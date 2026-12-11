@@ -1,24 +1,53 @@
 using System.ComponentModel;
 using Avalonia.Controls;
+using Avalonia.Media;
 
 namespace Visuwhale.Gallery;
 
 /// <summary>Presentation state: each sample retains its own physical size.</summary>
-public sealed class GallerySample(string label, Control control, double size, double aspectRatio = 1)
+public sealed class GallerySample(string label, Control control, double size, double aspectRatio = 1,
+    double minimum = 72, double maximum = 192, double? fixedCrossSize = null, bool sizeIsHeight = false,
+    string category = "Buttons") : INotifyPropertyChanged
 {
     public string Label { get; } = label;
     public Control Control { get; } = control;
-    public double Size { get; private set; } = size;
+    private double _size = size;
+    public double Size
+    {
+        get => _size; set => Resize(value);
+    }
+    public double Minimum { get; } = minimum;
+    public double Maximum { get; } = maximum;
+    public string Category { get; } = category;
+    public string Dimension { get; } = fixedCrossSize.HasValue ? "Length" : "Width";
+    public string SizeLabel => $"{Dimension} · {Size:F0} DIP";
+    public event PropertyChangedEventHandler? PropertyChanged;
     public void Resize(double size)
     {
-        Size = Math.Clamp(size, 72, 192);
-        Control.Width = Size;
-        Control.Height = Size * aspectRatio;
+        if (!double.IsFinite(size))
+            return;
+        _size = Math.Clamp(size, Minimum, Maximum);
+        Control.Width = sizeIsHeight ? fixedCrossSize ?? Size / aspectRatio : Size;
+        Control.Height = sizeIsHeight ? Size : fixedCrossSize ?? Size * aspectRatio;
+        PropertyChanged?.Invoke(this, new(nameof(Size)));
+        PropertyChanged?.Invoke(this, new(nameof(SizeLabel)));
     }
 }
 
 public sealed class SampleEditor : INotifyPropertyChanged
 {
+    private Color _liveHousingColor = Color.Parse("#aab6a6");
+    private Color _liveMetalColor = Color.Parse("#babca8");
+    public Color LiveHousingColor
+    {
+        get => _liveHousingColor;
+        set { _liveHousingColor = value; PropertyChanged?.Invoke(this, new(nameof(LiveHousingColor))); }
+    }
+    public Color LiveMetalColor
+    {
+        get => _liveMetalColor;
+        set { _liveMetalColor = value; PropertyChanged?.Invoke(this, new(nameof(LiveMetalColor))); }
+    }
     private GallerySample _selected;
     public SampleEditor(IReadOnlyList<GallerySample> samples)
     {
@@ -40,18 +69,6 @@ public sealed class SampleEditor : INotifyPropertyChanged
                 return;
             _selected = value;
             PropertyChanged?.Invoke(this, new(nameof(Selected)));
-            PropertyChanged?.Invoke(this, new(nameof(SelectedSize)));
-        }
-    }
-    public double SelectedSize
-    {
-        get => Selected.Size;
-        set
-        {
-            if (!double.IsFinite(value) || value == Selected.Size)
-                return;
-            Selected.Resize(value);
-            PropertyChanged?.Invoke(this, new(nameof(SelectedSize)));
         }
     }
     public event PropertyChangedEventHandler? PropertyChanged;

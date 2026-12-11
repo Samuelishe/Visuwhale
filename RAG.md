@@ -11,6 +11,8 @@ It scales through independent area/pack owners, bounded current docs and opt-in 
 | What must an agent preserve and verify? | [AGENTS](AGENTS.md) |
 | Why independent pack / DrawingContext? | [Architecture](docs/architecture.md) |
 | Knob circular drag, step, wheel, accessibility? | [Contracts](docs/controls.md), [implementation](src/Visuwhale.Skeuo.Avalonia/Controls.cs) |
+| Lever states, linear fader, Track/Thumb and both orientations? | [Mechanical contracts](docs/mechanical-controls.md), LeverSwitch.cs, FaderSlider.cs |
+| Repository visibility and license? | Public [Samuelishe/Visuwhale](https://github.com/Samuelishe/Visuwhale), [0BSD](LICENSE); dependencies/references keep their licenses |
 | Where are the three templates? | [Skeuo theme](src/Visuwhale.Skeuo.Avalonia/Themes/Skeuo.axaml) |
 | Materials and original drawing source? | [Drawing](src/Visuwhale.Skeuo.Avalonia/Drawing/InstrumentSurface.cs), [provenance](design/skeuo/provenance.md) |
 | What was actually tested? | [Verification](docs/verification.md), tests/ |

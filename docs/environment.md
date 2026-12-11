@@ -32,4 +32,5 @@ git check-ignore -v artifacts/example.png src/Visuwhale.Skeuo.Avalonia/bin/examp
 
 CI is Windows-only, read-only contents permissions, restore/build/test/pack/consumer verification,
 no package publishing and no secrets. Workflow upload is limited to packages, screenshots and
-content listing. Remote repository, license and publication remain owner decisions.
+content listing. Samuelishe/Visuwhale is intentionally public; the owner controls commit/push
+and publication. Original content uses 0BSD; third-party dependency licenses are unchanged.

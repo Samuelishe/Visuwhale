@@ -1,5 +1,57 @@
 # Проверка вертикального среза
 
+## LeverSwitch material review — 2026-12-11
+
+Рисунок LeverSwitch переработан: корпус, посадочная фаска и отверстие неподвижны; шарнир,
+объёмный стержень и рукоятка с боковой гранью движутся от одной drag координаты. Передняя
+кромка перекрывает стержень, контактная тень и отражения зависят от положения. Введены
+`HousingColor` и `MetalColor`; Gallery показывает равные 100×150 Off/Neutral/On, три материала,
+72/144 DIP, disabled и смену основного экземпляра через binding. FaderSlider/LensIndicator не
+переделывались.
+
+Windows Gallery: `artifacts/screenshots/lever-review/light-default-final.png` и
+`dark-default-final.png` просмотрены целиком; 3× фрагменты states/materials/sizes просмотрены.
+`dark-warm-final.png` показывает смену цвета главного экземпляра во время работы при неизменных
+соседних. Серия `dark-drag-strip.png` собрана из native PrintWindow frames при последовательных
+mouse move событиях по 2 DIP с паузой 80 мс; `dark-drag-released.png` показывает фиксированный
+On после отпускания. Это проверка живого Windows окна через native mouse messages, не ручная
+визуальная приёмка владельца. Новые Skia baselines обновлены только с явным
+`VISUWHALE_UPDATE_BASELINES=1` после просмотра фактических кадров; затем тесты повторены без флага.
+
+Финальный `dotnet build Visuwhale.slnx` — PASS, 0 warnings/errors; `dotnet test
+tests/Visuwhale.Skeuo.Avalonia.Tests --no-build` — PASS 48/48 без update flag;
+`pwsh ./scripts/test-package.ps1` — PASS, dev.4 и независимый consumer; `pwsh
+./eng/doc-check.ps1` — PASS. Шесть просмотренных baselines совпадают по SHA с новыми кадрами.
+`git diff --check` сообщает ранее существовавшие blank-line-at-EOF в других правках дерева.
+Коррекция перспективы: центр крупнее крайних положений. В живой Gallery просмотрены
+9 кадров Light/Dark и 3× фрагмент: `artifacts/screenshots/lever-review/center-perspective-*.png`.
+Шесть baselines обновлены после просмотра с явным флагом.
+Визуальная приёмка владельца, системный DPI и внешний screen reader остаются открытыми.
+
+## LeverSwitch drag — 2026-12-11
+
+Рычаг при зажатом drag теперь рисует непрерывное промежуточное положение, коротко замедляется
+у фиксаторов и меняет `IsChecked` по порогам с гистерезисом. На отпускании рисунок встаёт
+в фиксированное положение; `Click`/`Command` после drag не срабатывают. FaderSlider и LensIndicator
+не менялись.
+
+`dotnet build Visuwhale.slnx` — PASS, 0 warnings/errors. `dotnet test
+tests/Visuwhale.Skeuo.Avalonia.Tests` — PASS 46/46: непрерывный ряд отрисованных кадров,
+пороговый возврат, отпускание и отсутствие лишнего Click. Существующие Skia baselines прошли
+без обновления. `pwsh ./scripts/test-package.ps1` — PASS, package consumer из dev.4 и Skia frame.
+`pwsh ./eng/doc-check.ps1` — PASS.
+
+В запущенной Windows Gallery выбран `Lever / Three state`; в native окно переданы 41 mouse move
+событие с шагом 2 DIP и паузой 80 мс при зажатой левой кнопке. PrintWindow captures
+`artifacts/lever-live-*.png` показывают несколько промежуточных положений и false → null → true;
+после отпускания проверен верхний фиксатор. Это native message driven проверка живого окна,
+но не ручная визуальная приёмка владельца. Системный DPI и внешний screen reader не проверялись.
+`git diff --check` сообщает только ранее существовавшие blank-line-at-EOF в других файлах;
+затронутые здесь файлы таких ошибок не добавили.
+
+Текущий срез 0004: [LeverSwitch / FaderSlider](slice-004.md). Предыдущие результаты ниже относятся
+к своим локальным версиям. Репозиторий Samuelishe/Visuwhale публичный; 0BSD выбрана владельцем.
+
 ## LED cleanup 0003 — 2026-12-11
 
 По скриншоту владельца удалён единственный нижний декоративный DrawLine в DrawLens.
@@ -22,7 +74,7 @@ Native Release Gallery запущена; свежие Light/Dark кадры и 3
 Ниже сохранено evidence первого прохода 0001; его снимки не доказывают рендер 0002.
 
 Дата: 2026-12-11. Windows 10.0.26300 / win-x64, SDK 10.0.405, Avalonia 12.2.1.
-Это локальное evidence, не выполненный запуск GitHub CI и не визуальная приёмка владельцем.
+Это локальное evidence, не визуальная приёмка владельцем. История hosted CI — в GitHub Actions.
 
 ## Реализовано и решения
 
@@ -76,7 +128,8 @@ third-party cache, никогда старую Visuwhale package identity.
 - Снимки сравниваются byte-exact на pinned Windows/Skia; перенос baselines на другую платформу
   требует анализа, не автоматического принятия новых PNG.
 - Материалы процедурные; естественность блика/кромки и визуальная зрелость требуют review владельца.
-- GitHub workflow подготовлен, hosted run не выполнялся. Remote/release/license не создавались.
+- GitHub workflow и hosted результаты проверяются в Actions; публичность репозитория и 0BSD
+  зафиксированы в текущем срезе. NuGet-публикация не выполняется этим workflow.
 - RAG — локальный lexical retrieval + exact owners; не vector database и не semantic dependency proof.
 
 ## Итоговый проход

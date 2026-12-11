@@ -40,5 +40,40 @@ Assert-Throws { & (Join-Path $PSScriptRoot 'work-log.ps1') -RepositoryRoot $fixt
 Assert-Throws { & (Join-Path $PSScriptRoot 'work-log.ps1') -RepositoryRoot $fixture -Id 'FIXTURE-001' -Summary 'duplicate' -Validation 'fixture' } 'archived duplicate log entry'
 if((Get-VwText $archived).Contains("`r")) { throw 'Normalized text accounting still has CR' }
 Write-Output 'PASS: dry run, automatic threshold rotation, exact-byte preservation, Unicode/LF, archive index and paths with spaces'
+$linkFixture=Join-Path $root ('tests/.knowledge-fixture-'+[guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Force (Join-Path $linkFixture 'docs/archive'),(Join-Path $linkFixture 'eng') | Out-Null
+try {
+    '{"schemaVersion":1,"warningRatio":0.85,"defaultHardLimit":12000,"documents":[{"path":"docs/work-log.md","hardLimit":6000,"maxEntries":40}]}' | Set-Content (Join-Path $linkFixture 'eng/document-budgets.json')
+    '{"schemaVersion":1,"startup":[],"owners":[]}' | Set-Content (Join-Path $linkFixture 'eng/knowledge.json')
+    '{"schemaVersion":1,"tasks":{},"pathRules":[]}' | Set-Content (Join-Path $linkFixture 'eng/context-routes.json')
+    '{"schemaVersion":1,"entries":[]}' | Set-Content (Join-Path $linkFixture 'docs/archive/index.json')
+    '# Guide' | Set-Content (Join-Path $linkFixture 'docs/guide.md')
+    '# Governance' | Set-Content (Join-Path $linkFixture 'docs/governance.md')
+    '# Archive' | Set-Content (Join-Path $linkFixture 'docs/archive/README.md')
+    $log=Join-Path $linkFixture 'docs/work-log.md'
+    "# Work log`n`n## 2026-12-11 — LINK-001`n`n[guide](guide.md)`n" | Set-Content $log
+    $bytes=[IO.File]::ReadAllBytes($log)
+    & (Join-Path $PSScriptRoot 'doc-check.ps1') -RepositoryRoot $linkFixture
+    & (Join-Path $PSScriptRoot 'rotate-work-log.ps1') -Apply -RepositoryRoot $linkFixture -IncomingChars 6000 | Out-Null
+    $history=Read-VwJson $linkFixture 'docs/archive/index.json'
+    $archiveFile=Resolve-VwPath $linkFixture $history.entries[0].path
+    if(![Linq.Enumerable]::SequenceEqual([byte[]]$bytes,[byte[]][IO.File]::ReadAllBytes($archiveFile))) { throw 'Relative-link log bytes changed during rotation' }
+    & (Join-Path $PSScriptRoot 'doc-check.ps1') -RepositoryRoot $linkFixture
+    $current=[IO.File]::ReadAllText($log)
+    Add-Content $log '[broken](missing.md)'
+    Assert-Throws { & (Join-Path $PSScriptRoot 'doc-check.ps1') -RepositoryRoot $linkFixture } 'broken current link'
+    [IO.File]::WriteAllText($log,$current)
+    Add-Content $archiveFile 'tampered'
+    Assert-Throws { & (Join-Path $PSScriptRoot 'doc-check.ps1') -RepositoryRoot $linkFixture } 'tampered archive hash'
+    [IO.File]::WriteAllBytes($archiveFile,$bytes)
+    '{"schemaVersion":1,"entries":[]}' | Set-Content (Join-Path $linkFixture 'docs/archive/index.json')
+    Assert-Throws { & (Join-Path $PSScriptRoot 'doc-check.ps1') -RepositoryRoot $linkFixture } 'unindexed immutable archive'
+    Write-Output 'PASS: archived relative links retained byte-for-byte; current links, hashes and index stay enforced'
+} finally {
+    $resolved=[IO.Path]::GetFullPath($linkFixture)
+    $prefix=[IO.Path]::GetFullPath((Join-Path $root 'tests'))+[IO.Path]::DirectorySeparatorChar+'.knowledge-fixture-'
+    if(!$resolved.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe fixture cleanup path' }
+    Remove-Item -LiteralPath $resolved -Recurse -Force
+}
 & (Join-Path $PSScriptRoot 'doc-check.ps1')
 & (Join-Path $PSScriptRoot 'context-eval.ps1')

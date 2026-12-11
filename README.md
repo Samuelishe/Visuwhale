@@ -1,10 +1,10 @@
 # Visuwhale
 
 An independent skeuomorphic control pack for Avalonia 12: **MechanicalButton**, **RotaryKnob**,
-and **LensIndicator**, with a working Windows desktop Gallery. No mandatory labels, network
+**LensIndicator**, **LeverSwitch**, and **FaderSlider**, with a Windows desktop Gallery. No mandatory labels, network
 assets, or Gallery dependency in the package. Original procedural metal, enamel and glass.
 
-Development checkpoint; owner visual acceptance is pending. No project license has been selected.
+Development checkpoint; owner visual acceptance is pending. Original Visuwhale content is licensed under 0BSD; third-party components retain their own licenses.
 
 ## Build and explore
 
@@ -29,7 +29,7 @@ Close Gallery before rebuilding its loaded assemblies on Windows.
 
 ## Consume the package
 
-`scripts/test-package.ps1` packs the version from Version.props (`0.0.0-dev.3`) into `artifacts/packages`, creates an
+`scripts/test-package.ps1` packs the version from Version.props (`0.0.0-dev.4`) into `artifacts/packages`, creates an
 isolated consumer cache (seeds only third-party dependencies), maps Visuwhale.* exclusively to
 that local feed, restores/builds the independent PackageReference consumer, checks nupkg contents,
 and runs its headless verification. It saves `artifacts/screenshots/package-consumer.png`.
@@ -64,7 +64,7 @@ draws all three controls from the installed assembly.
 
 Headless tests exercise real input, bindings, range limits, circular seam, capture loss,
 read-only/disabled behavior, automation roles/providers, theme changes and repeated attachment.
-Twelve fixed Skia PNGs detect rendering regressions. Baselines are review inputs, not proof of
+Eighteen fixed Skia PNGs detect rendering regressions. Baselines are review inputs, not proof of
 visual quality. To intentionally regenerate them on the pinned Windows environment:
 
 ```powershell
@@ -91,5 +91,9 @@ pwsh ./eng/test-tooling.ps1
 Known limits: external UIA/screen-reader behavior, OS DPI changes and other operating systems
 remain unverified. Snapshots use exact PNG comparison on the pinned Windows/Skia stack. Materials
 are procedural and still require owner visual review. Future packs have no placeholder projects.
-CI is prepared for Windows restore/build/test/pack/consumer checks with read-only permissions;
-it has not run on GitHub. Nothing is published by this repository.
+The repository [Samuelishe/Visuwhale](https://github.com/Samuelishe/Visuwhale) is intentionally public.
+Windows CI performs restore/build/test/pack/consumer checks with read-only permissions; hosted
+results are recorded in [GitHub Actions](https://github.com/Samuelishe/Visuwhale/actions).
+This workflow does not publish NuGet packages. See [LICENSE](LICENSE) for the exact 0BSD text;
+third-party dependencies and external reference images retain their respective licenses.
+

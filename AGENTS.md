@@ -2,7 +2,7 @@
 
 Work inside this repository. Preserve existing user changes; inspect `git status --short` first.
 Do not create a solution, initialize Git, rewrite history, commit, publish packages/repositories,
-or choose a license without an explicit owner request. Reference images outside the repository
+or change the selected 0BSD license without an explicit owner request. Reference images outside the repository
 are read-only and must not become runtime assets.
 
 Read [RAG.md](RAG.md) and [current state](docs/project-state.md) for the knowledge map. Retrieve relevant context with
@@ -16,6 +16,10 @@ Docs/tools: [governance](docs/governance.md), [tool commands](eng/README.md). Do
 
 - Stack: SDK pinned in global.json, net10.0, Avalonia 12.2.1 consistently via Directory.Packages.props.
 - Keep packs independent. No speculative Core project; Gallery cannot own library resources.
+- Samuelishe/Visuwhale is intentionally PUBLIC. Never change visibility or publish/commit/push.
+  Original Visuwhale content uses standard 0BSD; dependencies/references keep their own licenses.
+- LeverSwitch retains ToggleButton state/commands/automation, including a visible neutral null.
+  FaderSlider retains Slider/Track/Thumb behavior in both orientations; read [new contracts](docs/mechanical-controls.md).
 - Consumer stays outside Visuwhale.slnx, uses PackageReference, never ProjectReference.
 - Button inherits standard commands/input. Knob uses circular dragging (owner requirement),
   finite bounded Value, TwoWay binding, capture cancellation and keyboard input.
