@@ -1,0 +1,46 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+/.idea/
+/artifacts/
+**/TestResults/
+
+# Local IDE state; shared .editorconfig stays versioned.
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+*.DotSettings.user
+_ReSharper*/
+
+# Generated output and caches (reference PNG baselines are intentionally versioned).
+[Bb]in/
+[Oo]bj/
+*.nupkg
+*.snupkg
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+BenchmarkDotNet.Artifacts/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Local credentials and environment overrides. Never store tokens in NuGet.Config.
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+NuGet.Config.user
+AGENTS.override.md
+/.codex-cache/
+/docs/private/
+/docs/sensitive/

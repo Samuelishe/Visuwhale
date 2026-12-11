@@ -1,0 +1,51 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Headless;
+using Avalonia.Markup.Xaml;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Visuwhale.Skeuo.Avalonia;
+
+namespace PackageConsumer;
+
+public class App : Application
+{
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime d) d.MainWindow = new ConsumerWindow();
+        base.OnFrameworkInitializationCompleted();
+    }
+}
+public partial class ConsumerWindow : Window { public ConsumerWindow() => InitializeComponent(); }
+internal static class Program
+{
+    [STAThread]
+    public static int Main(string[] args)
+    {
+        var builder = AppBuilder.Configure<App>();
+        if (!args.Contains("--verify")) return builder.UsePlatformDetect().StartWithClassicDesktopLifetime(args);
+        builder.UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
+        var w = new ConsumerWindow();
+        try
+        {
+            w.Show(); w.UpdateLayout(); Dispatcher.UIThread.RunJobs();
+            // Compiled AXAML is resolved by ResourceInclude, not exposed as a raw AssetLoader file.
+            if (!w.TryFindResource("SkeuoInk", out var ink) || ink is not global::Avalonia.Media.IBrush)
+                throw new Exception("Missing material dictionary from installed package");
+            var controls = w.GetVisualDescendants().OfType<global::Avalonia.Controls.Primitives.TemplatedControl>().Where(c => c is MechanicalButton or RotaryKnob or LensIndicator).ToArray();
+            if (controls.Length != 3 || controls.Any(c => c.Template == null || !c.GetVisualDescendants().Any())) throw new Exception("Package templates missing");
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            using var frame = w.CaptureRenderedFrame() ?? throw new Exception("No rendered frame");
+            var dest = args.SkipWhile(a => a != "--output").Skip(1).FirstOrDefault() ?? "consumer.png";
+            frame.Save(dest, PngBitmapEncoderOptions.Default);
+            Console.WriteLine("PASS: installed package, three templates, material resources, Skia frame: " + dest);
+            return 0;
+        }
+        finally { w.Close(); }
+    }
+}
+

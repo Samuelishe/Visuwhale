@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <VisuwhaleVersionBase>0.0.0</VisuwhaleVersionBase>
+    <VisuwhaleCheckpoint>3</VisuwhaleCheckpoint>
+    <VisuwhaleChannel>dev</VisuwhaleChannel>
+    <VisuwhaleDisplayVersion>$(VisuwhaleVersionBase).$([System.Int32]::Parse('$(VisuwhaleCheckpoint)').ToString('D4'))</VisuwhaleDisplayVersion>
+    <VisuwhalePackageVersion>$(VisuwhaleVersionBase)-$(VisuwhaleChannel).$(VisuwhaleCheckpoint)</VisuwhalePackageVersion>
+    <Version>$(VisuwhalePackageVersion)</Version>
+    <AssemblyVersion>$(VisuwhaleVersionBase).0</AssemblyVersion>
+    <FileVersion>$(VisuwhaleVersionBase).$(VisuwhaleCheckpoint)</FileVersion>
+    <InformationalVersion>$(VisuwhaleDisplayVersion)-$(VisuwhaleChannel)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

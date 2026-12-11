@@ -1,0 +1,16 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Visuwhale.Gallery.App" RequestedThemeVariant="Light">
+  <Application.Styles>
+    <FluentTheme><FluentTheme.Palettes>
+      <ColorPaletteResources x:Key="Light" Accent="#68786f" />
+      <ColorPaletteResources x:Key="Dark" Accent="#8c9f94" />
+    </FluentTheme.Palettes></FluentTheme>
+  </Application.Styles>
+  <Application.Resources><ResourceDictionary>
+    <ResourceDictionary.ThemeDictionaries>
+      <ResourceDictionary x:Key="Light"><SolidColorBrush x:Key="GalleryCanvas">#eff0ec</SolidColorBrush><SolidColorBrush x:Key="GalleryPanel">#e1e4de</SolidColorBrush><SolidColorBrush x:Key="GalleryLine">#bbc3ba</SolidColorBrush></ResourceDictionary>
+      <ResourceDictionary x:Key="Dark"><SolidColorBrush x:Key="GalleryCanvas">#242b28</SolidColorBrush><SolidColorBrush x:Key="GalleryPanel">#303934</SolidColorBrush><SolidColorBrush x:Key="GalleryLine">#505d54</SolidColorBrush></ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <SolidColorBrush x:Key="GalleryNavigation">#252f2a</SolidColorBrush>
+    <ResourceDictionary.MergedDictionaries><ResourceInclude Source="avares://Visuwhale.Skeuo.Avalonia/Themes/Skeuo.axaml" /></ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary></Application.Resources>
+</Application>

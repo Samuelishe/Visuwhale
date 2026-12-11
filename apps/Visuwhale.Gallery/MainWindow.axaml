@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" xmlns:g="using:Visuwhale.Gallery" x:DataType="g:SampleEditor" x:Class="Visuwhale.Gallery.MainWindow" Width="1160" Height="860" MinWidth="760" MinHeight="600" Title="Visuwhale Gallery" Background="{DynamicResource GalleryCanvas}">
+  <Window.Styles>
+    <Style Selector="Border.sample"><Setter Property="Background" Value="{DynamicResource GalleryPanel}" /><Setter Property="BorderBrush" Value="{DynamicResource GalleryLine}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="12" /><Setter Property="Padding" Value="24,18" /></Style>
+    <Style Selector="StackPanel.specimen"><Setter Property="Margin" Value="0,8,28,8" /><Setter Property="Spacing" Value="6" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
+    <Style Selector="TextBlock.state"><Setter Property="FontSize" Value="12" /><Setter Property="Opacity" Value="0.7" /><Setter Property="HorizontalAlignment" Value="Center" /></Style>
+  </Window.Styles>
+  <Grid ColumnDefinitions="192,*">
+    <Border Background="{DynamicResource GalleryNavigation}" Padding="20,28">
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top" Spacing="20">
+          <TextBlock Text="visuwhale" FontSize="25" FontWeight="SemiBold" Foreground="#e4e8e3" />
+          <TextBlock Text="Skeuo" Foreground="#b1beb5" FontSize="16" Margin="0,18,0,0" />
+          <ListBox Name="Navigation" SelectedIndex="0" Background="Transparent" Foreground="#d5ded7">
+            <ListBoxItem Content="All controls" /><ListBoxItem Content="Buttons" /><ListBoxItem Content="Knobs" /><ListBoxItem Content="Indicators" />
+          </ListBox>
+        </StackPanel>
+        <TextBlock Name="VersionLabel" DockPanel.Dock="Bottom" Foreground="#9baaa1" FontSize="11" Margin="0,24,0,0" />
+        <Border />
+      </DockPanel>
+    </Border>
+    <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="28,22">
+      <StackPanel Spacing="14" Margin="0,0,0,18">
+        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Skeuo" FontSize="28" FontWeight="SemiBold" /><ToggleSwitch Grid.Column="1" Name="DarkMode" Content="Dark" /></Grid>
+        <WrapPanel>
+          <StackPanel Margin="0,0,16,8" Spacing="4"><TextBlock Text="Sample" FontSize="12" /><ComboBox Name="SamplePicker" Width="215" ItemsSource="{Binding Samples}" SelectedItem="{Binding Selected, Mode=TwoWay}"><ComboBox.ItemTemplate><DataTemplate x:DataType="g:GallerySample"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel>
+          <StackPanel Width="145" Margin="0,0,24,8" Spacing="4"><TextBlock Text="{Binding SelectedSize, StringFormat='Size · {0:F0} DIP'}" FontSize="12" /><Slider Name="SampleSize" Minimum="72" Maximum="192" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding SelectedSize, Mode=TwoWay}" AutomationProperties.Name="Selected sample size" /></StackPanel>
+          <StackPanel Width="145" Margin="0,0,0,8" Spacing="4"><TextBlock Text="{Binding #ViewScale.Value, StringFormat='View scale · {0:P0}'}" FontSize="12" /><Slider Name="ViewScale" Minimum="0.75" Maximum="1.5" Value="1" AutomationProperties.Name="View scale" /></StackPanel>
+        </WrapPanel>
+      </StackPanel>
+      <ScrollViewer Name="SampleScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+        <LayoutTransformControl Name="SampleTransform">
+          <StackPanel Spacing="16">
+            <Border Classes="sample" Name="ButtonsCard">
+              <StackPanel Spacing="8"><TextBlock Text="MechanicalButton" FontSize="16" FontWeight="SemiBold" />
+                <WrapPanel>
+                  <StackPanel Classes="specimen"><s:MechanicalButton Name="ActionButton" AutomationProperties.Name="Primary command" /><TextBlock Text="{Binding #ActionButton.IsPressed, StringFormat='IsPressed · {0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:MechanicalButton Name="ContentButton" Content="AUX" AutomationProperties.Name="Auxiliary command" /><TextBlock Text="Content" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:MechanicalButton Name="DisabledButton" IsEnabled="False" AutomationProperties.Name="Unavailable command" /><TextBlock Text="Disabled" Classes="state" /></StackPanel>
+                </WrapPanel>
+                <TextBlock Name="CommandCount" Text="Commands · 0" FontSize="12" />
+              </StackPanel>
+            </Border>
+            <Border Classes="sample" Name="KnobsCard">
+              <StackPanel Spacing="8"><TextBlock Text="RotaryKnob" FontSize="16" FontWeight="SemiBold" />
+                <WrapPanel>
+                  <StackPanel Classes="specimen"><s:RotaryKnob Name="MainKnob" Minimum="0" Maximum="100" Value="42" SmallChange="1" LargeChange="10" Step="1" AutomationProperties.Name="Output level" ToolTip.Tip="Drag around the centre" /><TextBlock Text="{Binding #MainKnob.Value, StringFormat='Value · {0:F0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RotaryKnob Name="ReadOnlyKnob" Minimum="0" Maximum="100" Value="75" IsReadOnly="True" AutomationProperties.Name="Read only level" /><TextBlock Text="{Binding #ReadOnlyKnob.Value, StringFormat='Read only · {0:F0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RotaryKnob Name="DisabledKnob" Minimum="0" Maximum="100" Value="25" IsEnabled="False" AutomationProperties.Name="Unavailable level" /><TextBlock Text="{Binding #DisabledKnob.Value, StringFormat='Disabled · {0:F0}'}" Classes="state" /></StackPanel>
+                </WrapPanel>
+                <Slider Name="LevelSlider" Minimum="0" Maximum="100" Value="{Binding #MainKnob.Value, Mode=TwoWay}" HorizontalAlignment="Left" Width="280" AutomationProperties.Name="Output level" />
+              </StackPanel>
+            </Border>
+            <Border Classes="sample" Name="LensesCard">
+              <StackPanel Spacing="8"><TextBlock Text="LensIndicator" FontSize="16" FontWeight="SemiBold" />
+                <WrapPanel>
+                  <StackPanel Classes="specimen"><s:LensIndicator Name="MainLens" IsOn="{Binding #LensSwitch.IsChecked}" AutomationProperties.Name="Signal present" /><TextBlock Text="{Binding #MainLens.IsOn, StringFormat='IsOn · {0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LensIndicator Name="WarmLens" IsOn="True" LensColor="#ffb85c" AutomationProperties.Name="Warm signal" /><TextBlock Text="On" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LensIndicator Name="OffLens" IsOn="False" LensColor="#ffb85c" AutomationProperties.Name="Warm signal off" /><TextBlock Text="Off" Classes="state" /></StackPanel>
+                </WrapPanel>
+                <ToggleSwitch Name="LensSwitch" IsChecked="True" Content="Signal" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </LayoutTransformControl>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>
+

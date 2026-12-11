@@ -1,0 +1,4 @@
+{"schemaVersion":1,"warningRatio":0.85,"defaultHardLimit":12000,"documents":[
+{"path":"AGENTS.md","hardLimit":6000},{"path":"RAG.md","hardLimit":6000},
+{"path":"docs/project-state.md","hardLimit":4000},
+{"path":"docs/work-log.md","hardLimit":6000,"maxEntries":40,"overflowStrategy":"rollover-archive"}]}

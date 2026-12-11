@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/apps/">
+    <Project Path="apps/Visuwhale.Gallery/Visuwhale.Gallery.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Visuwhale.Skeuo.Avalonia/Visuwhale.Skeuo.Avalonia.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Visuwhale.Skeuo.Avalonia.Tests/Visuwhale.Skeuo.Avalonia.Tests.csproj" />
+  </Folder>
+</Solution>

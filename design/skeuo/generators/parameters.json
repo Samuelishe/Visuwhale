@@ -1,0 +1,10 @@
+{
+  "generator": "src/Visuwhale.Skeuo.Avalonia/Drawing/InstrumentSurface.cs",
+  "reproduce": "VISUWHALE_UPDATE_BASELINES=1 dotnet test tests/Visuwhale.Skeuo.Avalonia.Tests --filter FullyQualifiedName~SnapshotTests",
+  "seed": 0,
+  "randomness": false,
+  "light": "upper left",
+  "knob": {"knurls":96,"travelDegrees":270,"startDegrees":135,"ticks":11},
+  "button": {"rimDip":5,"pressedOffsetDip":4,"sideDepthNormalDip":6,"sideDepthPressedDip":2,"brushingPitchDip":2},
+  "lens": {"defaultColor":"#4be3b1","haloDip":12}
+}

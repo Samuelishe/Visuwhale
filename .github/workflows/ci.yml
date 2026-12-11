@@ -1,0 +1,31 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet restore Visuwhale.slnx --locked-mode
+      - shell: pwsh
+        run: ./eng/test-tooling.ps1
+      - shell: pwsh
+        run: ./eng/test-version.ps1
+      - run: dotnet build Visuwhale.slnx -c Release --no-restore
+      - run: dotnet test tests/Visuwhale.Skeuo.Avalonia.Tests -c Release --no-build
+      - shell: pwsh
+        run: ./scripts/test-package.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-artifacts
+          path: |
+            artifacts/packages/*.nupkg
+            artifacts/screenshots/*.png
+            artifacts/package-contents.txt
+          retention-days: 7
+          if-no-files-found: ignore

@@ -1,0 +1,11 @@
+{"schemaVersion":1,"cases":[
+{"name":"knob-code-owner","task":"Code","paths":["src/Visuwhale.Skeuo.Avalonia/Controls.cs"],"mustInclude":["docs/coding.md","docs/controls.md","docs/design/skeuo.md"],"mustExclude":["docs/work-log.md","docs/archive/README.md"]},
+{"name":"skeuo-materials","task":"UI","paths":["src/Visuwhale.Skeuo.Avalonia/Drawing/InstrumentSurface.cs"],"mustInclude":["docs/design/skeuo.md","docs/design/README.md"],"mustExclude":["docs/work-log.md"]},
+{"name":"version-owner","task":"Versioning","paths":["Version.props"],"mustInclude":["docs/versioning.md","Version.props"],"mustExclude":["docs/design/skeuo.md"]},
+{"name":"consumer-owner","task":"Package","paths":["samples/PackageConsumer/Program.cs"],"mustInclude":["docs/environment.md","docs/controls.md"],"mustExclude":["docs/work-log.md"]},
+{"name":"tooling-owner","task":"Tooling","paths":["eng/context-plan.ps1"],"mustInclude":["docs/governance.md","eng/README.md","docs/coding.md"],"mustExclude":["docs/design/skeuo.md"]},
+{"name":"docs-no-chronology","task":"Docs","paths":["RAG.md"],"mustInclude":["docs/governance.md","docs/project-state.md"],"mustExclude":["docs/work-log.md","docs/design/skeuo.md"]},
+{"name":"gallery-design-owner","task":"UI","paths":["apps/Visuwhale.Gallery/MainWindow.axaml"],"mustInclude":["docs/design/gallery.md","docs/design/README.md","docs/coding.md"],"mustExclude":["docs/work-log.md"]}],"queries":[
+{"query":"PointerAngle","mustFind":"src/Visuwhale.Skeuo.Avalonia/Controls.cs"},
+{"query":"canonical","mustFind":"docs/governance.md"},
+{"query":"VisuwhaleCheckpoint","mustFind":"Version.props"}]}

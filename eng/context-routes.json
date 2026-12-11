@@ -1,0 +1,11 @@
+{"schemaVersion":1,"tasks":{
+"Code":["docs/coding.md","docs/architecture.md"],"UI":["docs/coding.md","docs/design/README.md"],
+"Tests":["docs/coding.md","docs/controls.md"],"Docs":["docs/governance.md"],
+"Versioning":["docs/versioning.md","Version.props"],"Package":["docs/environment.md","docs/versioning.md"],
+"Tooling":["docs/coding.md","docs/governance.md","eng/README.md"]},"pathRules":[
+{"pattern":"src/Visuwhale.Skeuo.Avalonia/*","documents":["docs/controls.md","docs/design/skeuo.md"]},
+{"pattern":"apps/*","documents":["docs/design/README.md","docs/design/gallery.md"]},
+{"pattern":"samples/*","documents":["docs/environment.md","docs/controls.md"]},
+{"pattern":"docs/design/*","documents":["docs/design/README.md"]},
+{"pattern":"Version.props","documents":["docs/versioning.md"]},
+{"pattern":"eng/*","documents":["docs/governance.md","eng/README.md"]}]}

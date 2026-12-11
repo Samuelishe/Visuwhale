@@ -1,0 +1,7 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Default"><SolidColorBrush x:Key="SkeuoInk">#26302e</SolidColorBrush></ResourceDictionary>
+    <ResourceDictionary x:Key="Light"><SolidColorBrush x:Key="SkeuoInk">#26302e</SolidColorBrush></ResourceDictionary>
+    <ResourceDictionary x:Key="Dark"><SolidColorBrush x:Key="SkeuoInk">#eee9da</SolidColorBrush></ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>
