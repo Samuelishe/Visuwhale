@@ -9,7 +9,9 @@
 {"name":"docs-no-chronology","task":"Docs","paths":["RAG.md"],"mustInclude":["docs/governance.md","docs/project-state.md"],"mustExclude":["docs/work-log.md","docs/design/skeuo.md"]},
 {"name":"gallery-design-owner","task":"UI","paths":["apps/Visuwhale.Gallery/MainWindow.axaml"],"mustInclude":["docs/design/gallery.md","docs/design/README.md","docs/coding.md"],"mustExclude":["docs/work-log.md"]},
 {"name":"fader-contract-owner","task":"Code","paths":["src/Visuwhale.Skeuo.Avalonia/FaderSlider.cs"],"mustInclude":["docs/mechanical-controls.md","docs/design/skeuo.md"],"mustExclude":["docs/work-log.md"]},
-{"name":"lever-contract-owner","task":"Code","paths":["src/Visuwhale.Skeuo.Avalonia/LeverSwitch.cs"],"mustInclude":["docs/mechanical-controls.md","docs/design/skeuo.md"],"mustExclude":["docs/work-log.md"]}],"queries":[
+{"name":"lever-contract-owner","task":"Code","paths":["src/Visuwhale.Skeuo.Avalonia/LeverSwitch.cs"],"mustInclude":["docs/mechanical-controls.md","docs/design/skeuo.md"],"mustExclude":["docs/work-log.md"]},
+{"name":"rocker-contract-owner","task":"Code","paths":["src/Visuwhale.Skeuo.Avalonia/RockerSwitch.cs"],"mustInclude":["docs/rocker-meter-controls.md","docs/design/skeuo.md"],"mustExclude":["docs/mechanical-controls.md"]},
+{"name":"meter-contract-owner","task":"Code","paths":["src/Visuwhale.Skeuo.Avalonia/LevelMeter.cs"],"mustInclude":["docs/rocker-meter-controls.md","docs/design/skeuo.md"],"mustExclude":["docs/mechanical-controls.md"]}],"queries":[
 {"query":"PointerAngle","mustFind":"src/Visuwhale.Skeuo.Avalonia/Controls.cs"},
 {"query":"canonical","mustFind":"docs/governance.md"},
 {"query":"VisuwhaleCheckpoint","mustFind":"Version.props"},

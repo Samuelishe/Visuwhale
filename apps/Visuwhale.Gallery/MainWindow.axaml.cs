@@ -3,11 +3,14 @@ using System.Windows.Input;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Avalonia.Threading;
 
 namespace Visuwhale.Gallery;
 
 public partial class MainWindow : Window
 {
+    private readonly DispatcherTimer _meterTimer = new() { Interval = TimeSpan.FromMilliseconds(70) };
+    private double _meterPhase;
     public MainWindow()
     {
         InitializeComponent();
@@ -37,9 +40,26 @@ public partial class MainWindow : Window
             new("Lever / Small", SmallLever, 72, 1.5, maximum: 144, category: "Levers"),
             new("Lever / Large", LargeLever, 144, 1.5, maximum: 144, category: "Levers"),
             new("Lever / Disabled", DisabledLever, 100, 1.5, maximum: 144, category: "Levers"),
+            new("Rocker / Off", RockersCard.Off, 112, 1.32, maximum: 160, category: "Rockers"),
+            new("Rocker / Press", RockersCard.Main, 112, 1.32, maximum: 160, category: "Rockers"),
+            new("Rocker / On", RockersCard.On, 112, 1.32, maximum: 160, category: "Rockers"),
+            new("Rocker / Blue", RockersCard.Blue, 112, 1.32, maximum: 160, category: "Rockers"),
+            new("Rocker / Copper", RockersCard.Copper, 112, 1.32, maximum: 160, category: "Rockers"),
+            new("Rocker / Small", RockersCard.Small, 72, 1.32, maximum: 160, category: "Rockers"),
+            new("Rocker / Small press", RockersCard.SmallPressed, 72, 1.32, maximum: 160, category: "Rockers"),
+            new("Rocker / Small on", RockersCard.SmallOn, 72, 1.32, maximum: 160, category: "Rockers"),
+            new("Rocker / Disabled", RockersCard.Disabled, 112, 1.32, maximum: 160, category: "Rockers"),
             new("Fader / Vertical", MainFader, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders"),
             new("Fader / Horizontal", HorizontalFader, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, category: "Faders"),
-            new("Fader / Disabled", DisabledFader, 220, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders")
+            new("Fader / Blue V", BlueFader, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders"),
+            new("Fader / Copper H", CopperFader, 260, minimum: 180, maximum: 380, fixedCrossSize: 92, category: "Faders"),
+            new("Fader / Disabled", DisabledFader, 220, minimum: 180, maximum: 380, fixedCrossSize: 92, sizeIsHeight: true, category: "Faders"),
+            new("Meter / Manual", MetersCard.Manual, 270, .28, minimum: 140, maximum: 380, category: "Meters"),
+            new("Meter / Live", MetersCard.Live, 270, .28, minimum: 140, maximum: 380, category: "Meters"),
+            new("Meter / Blue", MetersCard.Blue, 270, .28, minimum: 140, maximum: 380, category: "Meters"),
+            new("Meter / Warm", MetersCard.Warm, 270, .28, minimum: 140, maximum: 380, category: "Meters"),
+            new("Meter / Small", MetersCard.Small, 140, .39, minimum: 140, maximum: 380, category: "Meters"),
+            new("Meter / Disabled", MetersCard.Disabled, 270, .28, minimum: 140, maximum: 380, category: "Meters")
         ]);
         DataContext = Editor;
         WarmButtonFinish.IsCheckedChanged += (_, _) =>
@@ -52,6 +72,28 @@ public partial class MainWindow : Window
             Editor.LiveHousingColor = Color.Parse(warm ? "#a89672" : "#aab6a6");
             Editor.LiveMetalColor = Color.Parse(warm ? "#d0aa65" : "#babca8");
         };
+        RockersCard.WarmFinish.IsCheckedChanged += (_, _) =>
+        {
+            var warm = RockersCard.WarmFinish.IsChecked == true;
+            Editor.LiveRockerHousingColor = warm ? Color.Parse("#806b58") : null;
+            Editor.LiveRockerKeyColor = warm ? Color.Parse("#d1a47b") : null;
+        };
+        WarmFaderFinish.IsCheckedChanged += (_, _) =>
+        {
+            var warm = WarmFaderFinish.IsChecked == true;
+            Editor.LiveFaderHousingColor = warm ? Color.Parse("#907960") : null;
+            Editor.LiveFaderCapColor = warm ? Color.Parse("#d1a47b") : null;
+        };
+        _meterTimer.Tick += (_, _) =>
+        {
+            _meterPhase += .14;
+            var level = 50 + 34 * Math.Sin(_meterPhase) + 12 * Math.Sin(_meterPhase * 2.7);
+            MetersCard.Live.Value = Math.Clamp(level, 0, 100);
+            MetersCard.Live.PeakValue = Math.Clamp(MetersCard.Live.Value + 9, 0, 100);
+        };
+        MetersCard.Run.IsCheckedChanged += (_, _) => UpdateMeterTimer();
+        Opened += (_, _) => UpdateMeterTimer();
+        Closed += (_, _) => _meterTimer.Stop();
         DarkMode.IsCheckedChanged += (_, _) => RequestedThemeVariant = DarkMode.IsChecked == true ? ThemeVariant.Dark : ThemeVariant.Light;
         Navigation.SelectionChanged += (_, _) =>
         {
@@ -59,11 +101,21 @@ public partial class MainWindow : Window
             KnobsCard.IsVisible = Navigation.SelectedIndex is 0 or 2;
             LensesCard.IsVisible = Navigation.SelectedIndex is 0 or 3;
             LeversCard.IsVisible = Navigation.SelectedIndex is 0 or 4;
-            FadersCard.IsVisible = Navigation.SelectedIndex is 0 or 5;
+            RockersCard.IsVisible = Navigation.SelectedIndex is 0 or 5;
+            FadersCard.IsVisible = Navigation.SelectedIndex is 0 or 6;
+            MetersCard.IsVisible = Navigation.SelectedIndex is 0 or 7;
+            UpdateMeterTimer();
             if (Navigation.SelectedIndex > 0)
                 Editor.Selected = Editor.Samples.First(s => s.Category == (Navigation.SelectedItem as ListBoxItem)?.Content?.ToString());
         };
         ViewScale.ValueChanged += (_, _) => SampleTransform.LayoutTransform = new ScaleTransform(ViewScale.Value, ViewScale.Value);
+    }
+    private void UpdateMeterTimer()
+    {
+        if (IsVisible && MetersCard.IsVisible && MetersCard.Run.IsChecked == true)
+            _meterTimer.Start();
+        else
+            _meterTimer.Stop();
     }
     public SampleEditor Editor
     {

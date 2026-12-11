@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" xmlns:g="using:Visuwhale.Gallery" x:DataType="g:SampleEditor" x:Class="Visuwhale.Gallery.RockerSamples">
+            <Border Classes="sample" >
+              <StackPanel Spacing="8"><TextBlock Text="RockerSwitch" FontSize="16" FontWeight="SemiBold" />
+                <WrapPanel>
+                  <StackPanel Classes="specimen"><s:RockerSwitch Name="OffRocker" AutomationProperties.Name="Off rocker" /><TextBlock Text="Off" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RockerSwitch Name="MainRocker" HousingColor="{Binding LiveRockerHousingColor}" KeyColor="{Binding LiveRockerKeyColor}" AutomationProperties.Name="Main rocker" /><TextBlock Text="{Binding #MainRocker.IsChecked, StringFormat='IsChecked · {0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RockerSwitch Name="OnRocker" IsChecked="True" AutomationProperties.Name="On rocker" /><TextBlock Text="On" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RockerSwitch Name="BlueRocker" IsChecked="True" HousingColor="#687f97" KeyColor="#8cb9d6" AutomationProperties.Name="Blue rocker" /><TextBlock Text="Blue" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RockerSwitch Name="CopperRocker" HousingColor="#806b58" KeyColor="#d1a47b" AutomationProperties.Name="Copper rocker" /><TextBlock Text="Copper" Classes="state" /></StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                  <StackPanel Classes="specimen"><s:RockerSwitch Name="SmallRocker" AutomationProperties.Name="Small rocker" /><TextBlock Text="72 DIP" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RockerSwitch Name="SmallPressedRocker" AutomationProperties.Name="Small pressed rocker" /><TextBlock Text="72 DIP" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:RockerSwitch Name="SmallOnRocker" IsChecked="True" AutomationProperties.Name="Small on rocker" /><TextBlock Text="72 DIP · On" Classes="state" /></StackPanel>
+                  </StackPanel>
+                  <StackPanel Classes="specimen"><s:RockerSwitch Name="DisabledRocker" IsChecked="True" IsEnabled="False" AutomationProperties.Name="Unavailable rocker" /><TextBlock Text="Disabled" Classes="state" /></StackPanel>
+                </WrapPanel>
+                <CheckBox Name="WarmRockerFinish" Content="Warm finish" />
+                <CheckBox IsChecked="{Binding #MainRocker.IsChecked, Mode=TwoWay}" Content="IsChecked" />
+              </StackPanel>
+            </Border>
+</UserControl>

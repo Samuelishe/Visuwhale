@@ -55,7 +55,7 @@ try {
         $license=$metadata.SelectSingleNode("//*[local-name()='license']")
         if($null -eq $license -or $license.GetAttribute('type') -ne 'expression' -or $license.InnerText -ne '0BSD') { throw 'Expected SPDX PackageLicenseExpression=0BSD' }
         $description=$metadata.SelectSingleNode("//*[local-name()='description']").InnerText
-        foreach($control in @('MechanicalButton','RotaryKnob','LensIndicator','LeverSwitch','FaderSlider')) {
+        foreach($control in @('MechanicalButton','RotaryKnob','LensIndicator','LeverSwitch','RockerSwitch','FaderSlider','LevelMeter')) {
             if(!$description.Contains($control,[StringComparison]::Ordinal)) { throw "Package description omits $control" }
         }
         [xml]$projectMetadata=Get-Content src/Visuwhale.Skeuo.Avalonia/Visuwhale.Skeuo.Avalonia.csproj -Raw

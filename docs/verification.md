@@ -1,53 +1,62 @@
-# Текущая проверка
+# Текущая проверка — checkpoint 0005
 
-Роль: evidence текущего непубликованного состояния, с точными командами и пределами проверки.
-История предыдущих срезов сохранена в [архиве 0004](archive/verification-0004.md).
-Визуальная приёмка владельца остаётся открытой.
+Роль: evidence текущего непубликованного состояния. Предыдущий отчёт сохранён в
+[архиве 0004](archive/verification-0004-postci.md); более ранняя история — там же.
+Владелец сообщил, что предыдущий hosted CI прошёл. Для текущего HEAD push не выполнялся;
+результаты ниже относятся только к локальной машине Windows.
 
-## GitHub Actions 48760113891
+## Реализация и поведение
 
-[Windows job](https://github.com/Samuelishe/Visuwhale/actions/runs/48760113891):
-`dotnet restore Visuwhale.slnx --locked-mode` PASS; `./eng/test-tooling.ps1` FAIL на
-`skeuo-materials`: обязательный контекст 30 282 символа при бюджете 30 000. Steps version,
-Release build/test и package были skipped; hosted результатов для них нет.
+RockerSwitch наследует ToggleButton: TwoWay IsChecked, Space, Click/Command и toggle automation
+проверены. Pointer принимает только выступающую половину: у false верх, у true низ. Нажатие
+утопленной половины и отпускание на ней не переключают; capture loss и disable не дают лишний
+Click. Визуальная координата наклона непрерывно проходит от одного фиксатора через почти
+горизонтальное нажатие к другому. Нативные кадры press/release показали промежуточные положения.
+После замечания владельца убраны диагональное освещение плоскостей, яркая нижняя линия,
+двойная обводка шва и выступавшие точки оси. Ширина боковых скосов теперь постоянна у оси.
+У выступающего края показана боковая грань, у утопленного — узкая контактная тень; их
+интенсивность следует за одной координатой наклона. Сохранена полярность: у false поднят верх,
+у true — низ. Стык из присланного фрагмента повторно проверен в увеличенной нативной Gallery.
+Off/Press/On в 112 и 72 DIP показаны рядом.
 
-После уточнения маршрутов `Controls.cs` и Skeuo drawing owner локальный `skeuo-materials`
-требует 28 979 символов; `knob-code-owner` сохраняет контракт старых контролов.
-Новые expectations проверяют `Skeuo.axaml` и `LeverSurface.cs` отдельно.
+LevelMeter — пассивный показ конечного ограниченного Value с внешним PeakValue, без таймера
+в библиотеке и без Invoke/RangeValue automation. Gallery timer запускается только при видимой
+секции и включённом Live, останавливается при скрытии/закрытии. Два нативных кадра живого
+сигнала различаются по значению и свечению.
 
-## Текущий код и визуальная проверка
+FaderSlider сохранил Slider/Track/Thumb, обе ориентации и ввод. Nullable HousingColor/CapColor
+дают индивидуальные отделки; исходная палитра остаётся при null. Материалы и тени обеих
+ориентаций просмотрены в Light/Dark. LensIndicator не менялся.
 
-MechanicalButton и RotaryKnob имеют отдельные bindable `MaterialColor` (`Color?`). `null`
-сохраняет исходные Light/Dark палитры. Gallery показывает исходный, синий и медный экземпляры
-каждого контрола; смена цвета главного экземпляра через binding проверена в тесте отрисовки.
-При наведении Button не рисует дополнительную обводку: в native Gallery область кнопки до и
-после hover совпала по пикселям (0 различий), новый `light-hover` кадр просмотрен.
-LensColor, рисунок Lens и FaderSlider не менялись. У LeverSwitch уменьшена перспективная
-разница рукоятки (44×19 → 48×21 DIP в центре); риски теперь вертикальны во всём ходе.
-В живой Gallery просмотрено по 9 кадров Light/Dark и крупный фрагмент край/центр/край:
-`artifacts/screenshots/lever-review/final-*-9frames.png`, `final-dark-3x.png`.
-Шесть mechanical baselines обновлены после просмотра с явным флагом.
-
-Native captures: `artifacts/screenshots/material-colors/buttons-light-default.png`,
-`buttons-dark-bound.png`, `knobs-dark-default.png` и `button-hover.png`.
-Headless и PrintWindow кадры не означают визуальную приёмку владельцем. Системные DPI Windows,
-другие ОС и внешний screen reader здесь не проверены.
-
-## Локальный эквивалент CI — 2026-12-11
+## Локальные команды — 2026-12-11
 
 | Команда | Результат |
 | --- | --- |
 | `dotnet restore Visuwhale.slnx --locked-mode` | PASS |
-| `pwsh ./eng/test-tooling.ps1` | PASS: 11 route cases, retrieval, adversarial и archive fixtures; `skeuo-materials` 28 979 / 30 000 |
-| `pwsh ./eng/test-version.ps1` | PASS: package 0.0.0-dev.4, display 0.0.0.0004-dev |
+| `pwsh ./eng/test-tooling.ps1` | PASS: 13 route cases; Skeuo materials 29 899 / 30 000 |
+| `pwsh ./eng/doc-check.ps1` | PASS: 80 локальных ссылок, owners и бюджеты |
+| `pwsh ./eng/test-version.ps1` | PASS: 0.0.0-dev.5 / 0.0.0.0005-dev |
 | `dotnet build Visuwhale.slnx -c Release --no-restore` | PASS, 0 warnings/errors |
-| `dotnet test tests/Visuwhale.Skeuo.Avalonia.Tests -c Release --no-build` | PASS 50/50, без baseline update flag |
-| `pwsh ./scripts/test-package.ps1` | PASS: pack, isolated PackageReference consumer, пять templates, Skia frame |
+| `dotnet test tests/Visuwhale.Skeuo.Avalonia.Tests -c Release --no-build` | PASS 57/57, без baseline flag |
+| `pwsh ./scripts/test-package.ps1` | PASS: isolated PackageReference consumer, семь templates, Skia frame |
 
-`artifacts/package-metadata.json` прочитан после pack: nuspec Description перечисляет
-MechanicalButton, RotaryKnob, LensIndicator, LeverSwitch и FaderSlider; package script проверяет
-каждое имя. `light-hover` и шесть mechanical baselines обновлены только с явным
-`VISUWHALE_UPDATE_BASELINES=1` после просмотра новых кадров; Release test повторён без флага.
-Подготовленная CI конфигурация и локальные PASS не означают успешный GitHub run: на GitHub
-после раннего отказа ещё не запускались build/test/package. Визуальный review цветов и рычага,
-системные Windows DPI и внешний screen reader остаются открытыми.
+Новые headless baselines `next-light`, `next-dark`, `next-dark-small` обновлены только после
+просмотра фактических PNG с `VISUWHALE_UPDATE_BASELINES=1`; затем тесты повторены без флага.
+Nupkg description и package script перечисляют все семь контролов.
+
+## Нативные кадры и пределы
+
+Нативная Gallery: `artifacts/screenshots/slice-005/native-Rockers-light-zoom.png` (увеличенный
+стык, Off/On), `native-Rockers-pressed-zoom.png`, `native-Rockers-on-zoom.png`,
+`native-Rockers-small-pressed-light.png`, `native-Rockers-small-on-light.png`,
+`native-Rockers-dark.png`, `native-Rockers-small-pressed-dark.png`,
+`native-Rockers-small-on-dark.png`; кадры полного хода `native-Rockers-frame-0..8.png` и
+`native-Rockers-release-0..8.png`. Для узкого окна при 150% есть
+`native-Rockers-dark-narrow-zoom.png` и `native-Meters-light-narrow-zoom.png`.
+Fader/Meter: `native-Faders-light.png`, `native-Faders-dark.png`, `native-Meters-light.png`,
+`native-Meters-dark.png`, `native-Meters-live-a.png`, `native-Meters-live-b.png`.
+Все пути выше находятся под `artifacts/screenshots/slice-005/` и игнорируются Git.
+
+Headless PNG, PrintWindow captures и пользовательская визуальная приёмка — разные проверки.
+Визуальная приёмка владельца остаётся открытой. Системный DPI Windows, внешний screen reader
+и другие ОС здесь не проверялись. Commit/push/package publication не выполнялись.

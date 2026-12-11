@@ -11,7 +11,7 @@
           <TextBlock Text="visuwhale" FontSize="25" FontWeight="SemiBold" Foreground="#e4e8e3" />
           <TextBlock Text="Skeuo" Foreground="#b1beb5" FontSize="16" Margin="0,18,0,0" />
           <ListBox Name="Navigation" SelectedIndex="0" Background="Transparent" Foreground="#d5ded7">
-            <ListBoxItem Content="All controls" /><ListBoxItem Content="Buttons" /><ListBoxItem Content="Knobs" /><ListBoxItem Content="Indicators" /><ListBoxItem Content="Levers" /><ListBoxItem Content="Faders" />
+            <ListBoxItem Content="All controls" /><ListBoxItem Content="Buttons" /><ListBoxItem Content="Knobs" /><ListBoxItem Content="Indicators" /><ListBoxItem Content="Levers" /><ListBoxItem Content="Rockers" /><ListBoxItem Content="Faders" /><ListBoxItem Content="Meters" />
           </ListBox>
         </StackPanel>
         <TextBlock Name="VersionLabel" DockPanel.Dock="Bottom" Foreground="#9baaa1" FontSize="11" Margin="0,24,0,0" />
@@ -90,16 +90,21 @@
                 <CheckBox Content="IsChecked" IsThreeState="True" IsChecked="{Binding #MainLever.IsChecked, Mode=TwoWay}" />
               </StackPanel>
             </Border>
+            <g:RockerSamples Name="RockersCard" />
             <Border Classes="sample" Name="FadersCard">
               <StackPanel Spacing="8"><TextBlock Text="FaderSlider" FontSize="16" FontWeight="SemiBold" />
                 <WrapPanel>
-                  <StackPanel Classes="specimen"><s:FaderSlider Name="MainFader" Minimum="0" Maximum="100" Value="42" SmallChange="1" LargeChange="10" AutomationProperties.Name="Channel level" /><TextBlock Text="{Binding #MainFader.Value, StringFormat='Value · {0:F0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:FaderSlider Name="MainFader" Minimum="0" Maximum="100" Value="42" SmallChange="1" LargeChange="10" HousingColor="{Binding LiveFaderHousingColor}" CapColor="{Binding LiveFaderCapColor}" AutomationProperties.Name="Channel level" /><TextBlock Text="{Binding #MainFader.Value, StringFormat='Value · {0:F0}'}" Classes="state" /></StackPanel>
                   <StackPanel Classes="specimen"><s:FaderSlider Name="HorizontalFader" Orientation="Horizontal" Minimum="0" Maximum="100" Value="65" AutomationProperties.Name="Horizontal channel level" /><TextBlock Text="{Binding #HorizontalFader.Value, StringFormat='Horizontal · {0:F0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:FaderSlider Name="BlueFader" Minimum="0" Maximum="100" Value="55" HousingColor="#718ba3" CapColor="#9bc5d8" AutomationProperties.Name="Blue vertical channel" /><TextBlock Text="Blue · V" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:FaderSlider Name="CopperFader" Orientation="Horizontal" Minimum="0" Maximum="100" Value="40" HousingColor="#907960" CapColor="#d1a47b" AutomationProperties.Name="Copper horizontal channel" /><TextBlock Text="Copper · H" Classes="state" /></StackPanel>
                   <StackPanel Classes="specimen"><s:FaderSlider Name="DisabledFader" Minimum="0" Maximum="100" Value="25" IsEnabled="False" AutomationProperties.Name="Unavailable channel" /><TextBlock Text="{Binding #DisabledFader.Value, StringFormat='Disabled · {0:F0}'}" Classes="state" /></StackPanel>
                 </WrapPanel>
+                <CheckBox Name="WarmFaderFinish" Content="Warm finish" />
                 <Slider Width="240" HorizontalAlignment="Left" Minimum="0" Maximum="100" Value="{Binding #MainFader.Value, Mode=TwoWay}" AutomationProperties.Name="Channel level editor" />
               </StackPanel>
             </Border>
+            <g:MeterSamples Name="MetersCard" />
           </StackPanel>
         </LayoutTransformControl>
       </ScrollViewer>

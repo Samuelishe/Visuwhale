@@ -6,6 +6,18 @@
     <Setter Property="Template"><ControlTemplate><Grid><d:LeverSurface Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}" /><ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="8,0,8,8" FontSize="10" TextElement.Foreground="{DynamicResource SkeuoInk}" IsHitTestVisible="False" /></Grid></ControlTemplate></Setter>
     <Style Selector="^:focus-visible /template/ d|LeverSurface"><Setter Property="ShowKeyboardFocus" Value="True" /></Style>
   </ControlTheme>
+  <ControlTheme x:Key="{x:Type s:RockerSwitch}" TargetType="s:RockerSwitch">
+    <Setter Property="MinWidth" Value="72" /><Setter Property="MinHeight" Value="96" />
+    <Setter Property="Width" Value="112" /><Setter Property="Height" Value="148" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template"><ControlTemplate><d:RockerSurface Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}" /></ControlTemplate></Setter>
+    <Style Selector="^:focus-visible /template/ d|RockerSurface"><Setter Property="ShowKeyboardFocus" Value="True" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type s:LevelMeter}" TargetType="s:LevelMeter">
+    <Setter Property="MinWidth" Value="140" /><Setter Property="MinHeight" Value="54" />
+    <Setter Property="Width" Value="270" /><Setter Property="Height" Value="76" />
+    <Setter Property="Template"><ControlTemplate><d:LevelMeterSurface Owner="{Binding RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" /></ControlTemplate></Setter>
+  </ControlTheme>
   <ControlTheme x:Key="FaderTrackButton" TargetType="Button">
     <Setter Property="Focusable" Value="False" /><Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Template"><ControlTemplate><Border Background="Transparent" /></ControlTemplate></Setter>

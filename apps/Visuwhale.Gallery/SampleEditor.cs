@@ -36,6 +36,30 @@ public sealed class GallerySample(string label, Control control, double size, do
 
 public sealed class SampleEditor : INotifyPropertyChanged
 {
+    private Color? _liveRockerHousingColor;
+    private Color? _liveRockerKeyColor;
+    private Color? _liveFaderHousingColor;
+    private Color? _liveFaderCapColor;
+    public Color? LiveRockerHousingColor
+    {
+        get => _liveRockerHousingColor;
+        set { _liveRockerHousingColor = value; PropertyChanged?.Invoke(this, new(nameof(LiveRockerHousingColor))); }
+    }
+    public Color? LiveRockerKeyColor
+    {
+        get => _liveRockerKeyColor;
+        set { _liveRockerKeyColor = value; PropertyChanged?.Invoke(this, new(nameof(LiveRockerKeyColor))); }
+    }
+    public Color? LiveFaderHousingColor
+    {
+        get => _liveFaderHousingColor;
+        set { _liveFaderHousingColor = value; PropertyChanged?.Invoke(this, new(nameof(LiveFaderHousingColor))); }
+    }
+    public Color? LiveFaderCapColor
+    {
+        get => _liveFaderCapColor;
+        set { _liveFaderCapColor = value; PropertyChanged?.Invoke(this, new(nameof(LiveFaderCapColor))); }
+    }
     private Color? _liveButtonColor;
     private Color? _liveKnobColor;
     public Color? LiveButtonColor

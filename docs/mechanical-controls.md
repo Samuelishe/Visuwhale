@@ -58,6 +58,11 @@ Automation — унаследованный Slider peer / IRangeValueProvider. D
 binding/API продолжает работать. Focusable Thumb не добавлен: клавиатурой управляют самим Slider.
 Pointer focus без контура, keyboard focus — чёрный. Публичный IsReadOnly не вводился.
 
+`HousingColor` и `CapColor` — bindable `Color?`. Null оставляет исходную палитру Light/Dark;
+цвет задаёт основу отдельных освещённых и теневых граней корпуса/колпачка. Свет остаётся сверху
+слева в координатах окна при обеих ориентациях. Изменение цвета не затрагивает Slider API,
+Value, соседние экземпляры или pointer capture.
+
 ## Gallery / пакет / источники
 
 У каждого экземпляра своя геометрия. Fader editor меняет длину 180–380 при поперечнике 92 DIP;

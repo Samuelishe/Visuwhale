@@ -62,6 +62,20 @@ public abstract class ObservedSurface : Control
 internal static class InstrumentMaterials
 {
     public static SolidColorBrush Brush(string color) => new(Color.Parse(color));
+    public static SolidColorBrush Brush(Color color) => new(color);
+    public static Color Shade(Color color, double amount)
+    {
+        var target = amount >= 0 ? 255 : 0;
+        var strength = Math.Clamp(Math.Abs(amount), 0, 1);
+        byte Channel(byte value) => (byte)Math.Round(value + (target - value) * strength);
+        return Color.FromRgb(Channel(color.R), Channel(color.G), Channel(color.B));
+    }
+    public static LinearGradientBrush Finish(Color light, Color mid, Color shade) => new()
+    {
+        StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+        EndPoint = new RelativePoint(1, 1, RelativeUnit.Relative),
+        GradientStops = new GradientStops { new(light, 0), new(mid, .48), new(shade, 1) }
+    };
     public static LinearGradientBrush Finish(string light, string mid, string shade) => new()
     {
         StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),

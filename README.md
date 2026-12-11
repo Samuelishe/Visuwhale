@@ -1,7 +1,7 @@
 # Visuwhale
 
 An independent skeuomorphic control pack for Avalonia 12: **MechanicalButton**, **RotaryKnob**,
-**LensIndicator**, **LeverSwitch**, and **FaderSlider**, with a Windows desktop Gallery. No mandatory labels, network
+**LensIndicator**, **LeverSwitch**, **RockerSwitch**, **FaderSlider**, and **LevelMeter**, with a Windows desktop Gallery. No mandatory labels, network
 assets, or Gallery dependency in the package. Original procedural metal, enamel and glass.
 
 Development checkpoint; owner visual acceptance is pending. Original Visuwhale content is licensed under 0BSD; third-party components retain their own licenses.
@@ -23,8 +23,8 @@ pwsh ./scripts/test-package.ps1
 pwsh ./scripts/test-package.ps1 -Interactive
 ```
 
-Gallery: category navigation, command counter, circular knob gesture, linked slider/value,
-separate lens power switch, Light/Dark, sample size, view scale, disabled/read-only variants.
+Gallery: category navigation, command counter, circular knob gesture, linked sliders and meter,
+live meter signal, separate lens power switch, Light/Dark, sample size, view scale, disabled/read-only variants.
 Close Gallery before rebuilding its loaded assemblies on Windows.
 
 ## Consume the package

@@ -5,12 +5,29 @@ using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Media;
 
 namespace Visuwhale.Skeuo.Avalonia;
 
 /// <summary>Instrument fader; Slider/Track/Thumb own range, binding, input and automation.</summary>
 public class FaderSlider : Slider
 {
+    public static readonly StyledProperty<Color?> HousingColorProperty =
+        AvaloniaProperty.Register<FaderSlider, Color?>(nameof(HousingColor));
+    public static readonly StyledProperty<Color?> CapColorProperty =
+        AvaloniaProperty.Register<FaderSlider, Color?>(nameof(CapColor));
+    /// <summary>Base color of this fader's fixed frame; null uses the original theme finish.</summary>
+    public Color? HousingColor
+    {
+        get => GetValue(HousingColorProperty);
+        set => SetValue(HousingColorProperty, value);
+    }
+    /// <summary>Base color of this fader's moving cap; null uses the original theme finish.</summary>
+    public Color? CapColor
+    {
+        get => GetValue(CapColorProperty);
+        set => SetValue(CapColorProperty, value);
+    }
     private IPointer? _gesturePointer;
     private readonly List<Control> _gestureParts = [];
 

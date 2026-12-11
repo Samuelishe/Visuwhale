@@ -1,7 +1,7 @@
 # Visuwhale.Skeuo.Avalonia
 
 Development controls for Avalonia 12.2.1 and .NET 10: MechanicalButton, RotaryKnob, LensIndicator,
-LeverSwitch and FaderSlider.
+LeverSwitch, RockerSwitch, FaderSlider and LevelMeter.
 Owner visual review is pending. Original content is licensed under 0BSD. Dependencies retain their own licenses. No network assets at runtime.
 
 Add the theme to your App.axaml resources alongside your chosen application theme:
@@ -26,8 +26,12 @@ Use `xmlns:s="using:Visuwhale.Skeuo.Avalonia"`:
                  AutomationProperties.Name="Signal" />
 <s:LeverSwitch IsChecked="{Binding Routing}" IsThreeState="True"
                AutomationProperties.Name="Routing" />
+<s:RockerSwitch IsChecked="{Binding Power, Mode=TwoWay}"
+                AutomationProperties.Name="Power" />
 <s:FaderSlider Minimum="0" Maximum="100" Value="{Binding ChannelLevel}"
                AutomationProperties.Name="Channel level" />
+<s:LevelMeter Minimum="0" Maximum="100" Value="{Binding SignalLevel}"
+              AutomationProperties.Name="Signal level" />
 ```
 
 Button retains normal Button Content/Click/Command semantics. Knob supports circular left-drag,
@@ -49,4 +53,15 @@ FaderSlider defaults to vertical 92×260 DIPs and also supports horizontal 260×
 are 92×140 / 140×92. Value is TwoWay; real Track/Thumb support drag, track click, range, snapping,
 reverse and Slider keyboard input. Cancellation keeps the last applied value and stops the gesture.
 Both controls retain framework automation. Keyboard focus is black; pointer focus adds no outline.
+
+RockerSwitch is a two-position ToggleButton with standard Click, Command, keyboard and toggle
+automation. Its key moves toward the opposite detent while pressed and settles on release.
+HousingColor and KeyColor are nullable bindable material colors; null retains the theme finish.
+FaderSlider has independent nullable HousingColor and CapColor with the same default behavior.
+These colors derive lit faces and shaded sides per instance, including runtime binding changes.
+
+LevelMeter is a passive segmented Text automation element. Value, Minimum and Maximum are finite
+and bounded; Value binds TwoWay. PeakValue is optional external data, visually clipped to the
+range, with no library timer or decay. HousingColor (nullable) and LowColor, MidColor, HighColor
+customize the material and three level zones. It does not accept pointer input.
 

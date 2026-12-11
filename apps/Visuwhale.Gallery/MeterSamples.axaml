@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:Visuwhale.Skeuo.Avalonia" x:Class="Visuwhale.Gallery.MeterSamples">
+            <Border Classes="sample" >
+              <StackPanel Spacing="8"><TextBlock Text="LevelMeter" FontSize="16" FontWeight="SemiBold" />
+                <WrapPanel>
+                  <StackPanel Classes="specimen"><s:LevelMeter Name="MainMeter" Minimum="0" Maximum="100" Value="42" AutomationProperties.Name="Manual signal level" /><TextBlock Text="{Binding #MainMeter.Value, StringFormat='Value · {0:F0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LevelMeter Name="LiveMeter" Minimum="0" Maximum="100" Value="0" AutomationProperties.Name="Live signal level" /><TextBlock Text="{Binding #LiveMeter.Value, StringFormat='Live · {0:F0}'}" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LevelMeter Name="BlueMeter" Minimum="0" Maximum="100" Value="72" HousingColor="#647c91" LowColor="#5fcbdc" MidColor="#a1afe6" HighColor="#d48ece" AutomationProperties.Name="Blue signal level" /><TextBlock Text="Blue" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LevelMeter Name="WarmMeter" Minimum="0" Maximum="100" Value="100" HousingColor="#8f765f" LowColor="#c9a976" MidColor="#e1a869" HighColor="#f18568" AutomationProperties.Name="Warm signal level" /><TextBlock Text="Warm" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LevelMeter Name="SmallMeter" Minimum="0" Maximum="100" Value="30" AutomationProperties.Name="Small signal level" /><TextBlock Text="140 DIP" Classes="state" /></StackPanel>
+                  <StackPanel Classes="specimen"><s:LevelMeter Name="DisabledMeter" Minimum="0" Maximum="100" Value="60" IsEnabled="False" AutomationProperties.Name="Unavailable signal level" /><TextBlock Text="Disabled" Classes="state" /></StackPanel>
+                </WrapPanel>
+                <CheckBox Name="LiveMeterRun" IsChecked="True" Content="Live" />
+                <Slider Width="240" HorizontalAlignment="Left" Minimum="0" Maximum="100" Value="{Binding #MainMeter.Value, Mode=TwoWay}" AutomationProperties.Name="Manual signal level editor" />
+              </StackPanel>
+            </Border>
+</UserControl>
