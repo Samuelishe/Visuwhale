@@ -13,6 +13,7 @@ public partial class IlluminatedSamples : UserControl
     public IlluminatedButton Small => SmallButton;
     public IlluminatedButton Large => LargeButton;
     public IlluminatedButton Disabled => DisabledButton;
+    public IlluminatedButton DisabledUnlit => DisabledUnlitButton;
     public CheckBox Warm => WarmHousing;
     public TextBlock Count => ClickCount;
 }

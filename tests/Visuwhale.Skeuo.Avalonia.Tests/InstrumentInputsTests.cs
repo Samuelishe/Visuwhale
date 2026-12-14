@@ -45,6 +45,7 @@ public class InstrumentInputsTests
             Assert.True(model.Lit);
             Assert.NotNull(ControlAutomationPeer.CreatePeerForElement(button)!.GetProvider<IInvokeProvider>());
             button.IsEnabled = false;
+            Assert.True(button.IsLit);
             window.MouseDown(new Point(48, 48), MouseButton.Left);
             window.MouseUp(new Point(48, 48), MouseButton.Left);
             Assert.Equal(2, command.Count);

@@ -27,6 +27,7 @@ jobs:
             artifacts/packages/*.nupkg
             artifacts/screenshots/*.png
             artifacts/screenshots/slice-004/*.png
+            artifacts/screenshots/slice-006/inputs-*.png
             artifacts/package-contents.txt
             artifacts/package-metadata.json
           retention-days: 7

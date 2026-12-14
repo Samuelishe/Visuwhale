@@ -32,3 +32,9 @@ RockerSwitch с активной выступающей половиной, не
 Added IlluminatedButton and InstrumentNumericUpDown with bindable materials and independent lamp state; added real Gallery samples and nine-template package consumer. Compared Fader lighting across orientations and removed LevelMeter per-value NameProperty notifications.
 
 Проверка: Locked restore, tooling, version, doc-check, Release build, 63/63 tests, nine-template PackageConsumer and native Light/Dark 150% Gallery captures passed; owner visual review and external screen reader remain open.
+
+## 2026-12-14 — CI-006-INPUTS
+
+Diagnosed hosted run 48800612986 snapshot failure as culture-dependent decimal separator: 11 decoded pixels per frame, no material or font raster difference. Pinned NumberFormat per snapshot, uploaded slice-006 inputs artifacts, and retained dimmed IsLit on disabled IlluminatedButton with side-by-side Gallery examples.
+
+Проверка: Reviewed ru-RU/en-US decoded PNGs and native Light/Dark disabled pairs. Locked restore, tooling, doc-check, Release build, 68/68 tests without baseline flag, and nine-template PackageConsumer passed locally; hosted rerun awaits owner push.

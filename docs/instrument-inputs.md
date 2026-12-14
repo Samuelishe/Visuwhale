@@ -7,6 +7,7 @@
 
 Обычный `Button`: Click, Command, Space/Enter, focus и Invoke automation остаются штатными.
 `IsLit: bool` — отдельное привязываемое состояние лампы; Click и `IsPressed` его не меняют.
+`IsEnabled=false` блокирует ввод, но сохраняет показание IsLit с приглушённым свечением.
 `LightColor: Color` задаёт цвет света внутри колпачка. `HousingColor: Color?` задаёт материал
 неподвижной посадки; null выбирает Light/Dark умолчание. Свечение не делает кнопку ToggleButton.
 Колпачок опускается только на время штатного нажатия. Pointer click не оставляет focus outline;

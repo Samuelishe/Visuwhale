@@ -68,6 +68,7 @@ public partial class MainWindow : Window
             new("Illuminated / Small", IlluminatedCard.Small, 56, minimum: 48, category: "Illuminated"),
             new("Illuminated / Large", IlluminatedCard.Large, 128, category: "Illuminated"),
             new("Illuminated / Disabled", IlluminatedCard.Disabled, 96, category: "Illuminated"),
+            new("Illuminated / Disabled off", IlluminatedCard.DisabledUnlit, 96, category: "Illuminated"),
             new("Numeric / Editable", NumericCard.Main, 220, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric"),
             new("Numeric / Integer", NumericCard.Integer, 200, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric"),
             new("Numeric / Fraction", NumericCard.Fraction, 200, minimum: 130, maximum: 320, fixedCrossSize: 58, category: "Numeric"),

@@ -17,7 +17,7 @@ public sealed class IlluminatedSurface : ObservedSurface
         var r = Math.Min(Bounds.Width, Bounds.Height) / 2 - 8 * u;
         var enabled = button.IsEffectivelyEnabled;
         var pressed = button.IsPressed && enabled;
-        var lit = button.IsLit && enabled;
+        var lit = button.IsLit;
         var housing = button.HousingColor ?? Color.Parse(Dark ? "#83918a" : "#b4c0af");
         var light = button.LightColor;
 
@@ -46,25 +46,25 @@ public sealed class IlluminatedSurface : ObservedSurface
             {
                 GradientStops = new GradientStops
                 {
-                    new(Color.FromArgb(80, light.R, light.G, light.B), 0),
-                    new(Color.FromArgb(18, light.R, light.G, light.B), .62),
+                    new(Color.FromArgb((byte)(enabled ? 80 : 28), light.R, light.G, light.B), 0),
+                    new(Color.FromArgb((byte)(enabled ? 18 : 7), light.R, light.G, light.B), .62),
                     new(Colors.Transparent, 1)
                 }
             }, null, center, r + 7 * u, r + 7 * u);
-        var inner = lit ? Shade(light, -.37) : Shade(light, -.85);
-        var outer = lit ? Shade(light, -.77) : Shade(light, -.94);
+        var inner = lit ? Shade(light, enabled ? -.37 : -.62) : Shade(light, -.85);
+        var outer = lit ? Shade(light, enabled ? -.77 : -.86) : Shade(light, -.94);
         c.DrawEllipse(new RadialGradientBrush
         {
             Center = new RelativePoint(.36, .28, RelativeUnit.Relative),
             GradientOrigin = new RelativePoint(.36, .28, RelativeUnit.Relative),
             GradientStops = new GradientStops
             {
-                new(lit ? Shade(light, .42) : Shade(light, -.72), 0),
+                new(lit ? Shade(light, enabled ? .42 : -.24) : Shade(light, -.72), 0),
                 new(inner, .54),
                 new(outer, 1)
             }
         }, new Pen(Brush(Shade(housing, -.70)), u), faceCenter, capRadius - u, capRadius - u);
-        c.DrawEllipse(null, new Pen(Brush(lit ? Shade(light, -.32) : Shade(housing, -.30)), .8 * u),
+        c.DrawEllipse(null, new Pen(Brush(lit ? Shade(light, enabled ? -.32 : -.63) : Shade(housing, -.30)), .8 * u),
             faceCenter, capRadius - 3 * u, capRadius - 3 * u);
 
         if (ShowKeyboardFocus && button.IsFocused && enabled)

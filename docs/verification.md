@@ -9,6 +9,36 @@
 PackageConsumer с семью шаблонами. Это результат предыдущего коммита. Новый срез локален;
 commit, push и публикация не выполнялись.
 
+## CI run 48800612986 и локальное исправление — 2026-12-14
+
+[Hosted Windows run](https://github.com/Samuelishe/Visuwhale/actions/runs/48800612986) завершился
+failure: locked restore, tooling, version и Release build прошли; тесты — **60/63**, три падения
+`InstrumentInputsSnapshots` (light/dark/small); PackageConsumer был skipped. Шаг upload-artifact
+прошёл, но шаблон путей тогда не включал `slice-006/inputs-*.png`. Это результат уже отправленного
+коммита, а не новый hosted результат.
+
+Локальное сравнение **декодированных пикселей** baseline и воспроизведения до исправления:
+в каждом кадре 11 отличающихся пикселей, только знак `12,50`/`12.50` в области 4×4
+(`x=508–511,y=77–80` для light/dark; `x=348–351,y=58–61` для small). Остальной кадр совпал;
+различий растеризации шрифта или материала нет. Штатный NumericUpDown берёт NumberFormat
+из культуры при инициализации типа, поэтому установка культуры потока уже внутри теста
+не меняла формат. Snapshot образцы теперь получают явный ru-RU NumberFormat. При тестовых
+культурах ru-RU и en-US новые кадры совпали **пиксель в пиксель**. Три baseline обновлены
+после просмотра изменений с явным `VISUWHALE_UPDATE_BASELINES=1` и повторно проверены без флага.
+CI теперь загружает `artifacts/screenshots/slice-006/inputs-*.png` при любом исходе теста.
+
+Disabled IlluminatedButton сохраняет IsLit: колпачок не принимает нажатие, приглушённое
+свечение остаётся отличимым от Disabled Unlit. Пара просмотрена в headless и нативной Gallery
+Light/Dark. Отдельный тест проверяет значение IsLit и разницу центральных пикселей обеих пар.
+
+Локально после исправления: `dotnet restore Visuwhale.slnx --locked-mode` PASS;
+`pwsh ./eng/test-tooling.ps1` PASS (16 маршрутов); `pwsh ./eng/doc-check.ps1` PASS (87 ссылок);
+`dotnet build Visuwhale.slnx -c Release --no-restore` PASS (0 warnings/errors);
+`dotnet test tests/Visuwhale.Skeuo.Avalonia.Tests -c Release --no-build` PASS **68/68**;
+`pwsh ./scripts/test-package.ps1` PASS (9 templates, Skia frame). Новый hosted успех до push
+владельца не заявляется. Кадры: `artifacts/screenshots/slice-006/native-Illuminated-light.png`,
+`native-Illuminated-dark.png`, `inputs-disabled-light.png`, `inputs-disabled-dark.png`.
+
 ## Поведение и визуальная проверка
 
 IlluminatedButton наследует Button. IsLit отдельно привязывается и не меняется от Click/press;
